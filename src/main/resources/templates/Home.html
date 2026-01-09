@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RH Flow - Accueil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+	
+	
+	<nav class="bg-white shadow-md">
+	   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+	     <div class="flex justify-between items-center h-16">
+	       <div class="flex items-center space-x-6">
+	         <a href="/" class="text-blue-600 font-bold text-2xl">RH Flow</a>
+	         <div class="hidden sm:flex space-x-4">
+	           <a href="/home" class="text-blue-600 border-b-2 border-blue-600 text-sm">Accueil</a>
+	           <a href="#about" class="text-gray-500 hover:text-gray-700 text-sm">À propos</a>
+			<a href="/offre" class="text-gray-500 hover:text-gray-700 text-sm">Tous les Offres</a>
+	           <a href="/offerEmp" class="text-gray-500 hover:text-gray-700 text-sm">Offres d'emploi</a>
+	           <a href="/offerStage" class="text-gray-500 hover:text-gray-700 text-sm">Stages</a>
+	           <a href="#contact" class="text-gray-500 hover:text-gray-700 text-sm">Contact</a>
+	         </div>
+	       </div>
+	       <div class="hidden sm:flex items-center space-x-4">
+			<a href="/presence" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 text-sm">
+			           Enregistrer la présence
+			         </a>
+	         <a href="/loge" class="border border-blue-600 text-blue-600 px-4 py-2 rounded text-sm hover:bg-blue-600 hover:text-white">Connexion</a>
+	       </div>
+	     </div>
+	   </div>
+	 </nav>
+
+   
+
+  <!-- Hero Section -->
+  <section class="py-20 md:py-32 text-white bg-cover bg-center"
+  style="background-image: linear-gradient(rgba(26, 35, 126, 0.8), rgba(41, 121, 255, 0.4)), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');">
+  <div class="container mx-auto px-4 text-center">
+    <h1 class="text-3xl md:text-5xl font-bold mb-4">
+      Développez votre carrière avec nous
+    </h1>
+    <p class="text-lg md:text-xl max-w-2xl mx-auto mb-10">
+      Découvrez les meilleures opportunités d'emploi et de stage au sein de notre entreprise innovante.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <a href="/offre" class="inline-flex items-center justify-center bg-white text-blue-800 font-medium px-6 py-3 rounded hover:bg-neutral-100 transition">
+        Voir les offres d'emploi
+      </a>
+      <a href="/offerStage" class="inline-flex items-center justify-center bg-blue-800 text-white font-medium px-6 py-3 rounded hover:bg-blue-700 transition">
+        Découvrir les stages
+      </a>
+    </div>
+  </div>
+ </section>
+  <!-- À propos Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row items-center gap-12">
+        
+        <!-- Left Column -->
+        <div class="md:w-1/2">
+          <h2 class="text-3xl font-bold mb-6">À propos de RH Flow</h2>
+          <p class="text-neutral-700 mb-4">
+            RH Flow est une plateforme innovante de recrutement qui relie les talents aux meilleures opportunités professionnelles.
+            Nous nous engageons à simplifier le processus de recrutement tout en favorisant la diversité et l'inclusion.
+          </p>
+          <p class="text-neutral-700 mb-4">
+            Notre mission est d'aider les entreprises à trouver les meilleurs talents et d'accompagner les candidats dans leur développement professionnel.
+          </p>
+
+          <div class="mt-8">
+            <h3 class="text-xl font-semibold mb-4">Nos valeurs</h3>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-neutral-50 p-4 rounded-lg">
+                <h4 class="font-medium text-blue-600 mb-2">Innovation</h4>
+                <p class="text-sm text-neutral-600">Nous repoussons constamment les limites pour améliorer nos services.</p>
+              </div>
+              <div class="bg-neutral-50 p-4 rounded-lg">
+                <h4 class="font-medium text-blue-600 mb-2">Qualité</h4>
+                <p class="text-sm text-neutral-600">Nous nous engageons à offrir un service de la plus haute qualité.</p>
+              </div>
+              <div class="bg-neutral-50 p-4 rounded-lg">
+                <h4 class="font-medium text-blue-600 mb-2">Intégrité</h4>
+                <p class="text-sm text-neutral-600">Nous agissons avec honnêteté et transparence en toutes circonstances.</p>
+              </div>
+              <div class="bg-neutral-50 p-4 rounded-lg">
+                <h4 class="font-medium text-blue-600 mb-2">Diversité</h4>
+                <p class="text-sm text-neutral-600">Nous valorisons les différentes perspectives et expériences.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="md:w-1/2">
+          <div class="relative">
+            <div class="absolute inset-0 bg-blue-600/10 rounded-xl -rotate-6"></div>
+            <div class="relative bg-neutral-50 p-6 rounded-xl shadow-lg">
+              <h3 class="text-2xl font-bold mb-4">Pourquoi nous choisir ?</h3>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <div class="bg-blue-600/10 text-blue-600 rounded-full p-1 mt-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="font-medium">Offres exclusives</h4>
+                    <p class="text-neutral-600 text-sm">Accédez à des offres d'emploi et de stage exclusives.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="bg-blue-600/10 text-blue-600 rounded-full p-1 mt-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="font-medium">Processus simplifié</h4>
+                    <p class="text-neutral-600 text-sm">Postulez en quelques clics et suivez vos candidatures facilement.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="bg-blue-600/10 text-blue-600 rounded-full p-1 mt-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="font-medium">Conseils personnalisés</h4>
+                    <p class="text-neutral-600 text-sm">Bénéficiez de conseils pour optimiser votre profil et vos candidatures.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Offres d'emploi -->
+  <section class="py-16 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h2 class="text-3xl font-bold">Dernières offres d'emploi</h2>
+          <p class="text-gray-600">Découvrez nos opportunités professionnelles</p>
+        </div>
+        <a href="/offerEmp" class="border border-blue-600 text-blue-600 px-4 py-2 rounded hover:bg-blue-600 hover:text-white">
+          Voir toutes les offres
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Exemple d'offre -->
+        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+          <div class="flex justify-between items-start mb-4">
+            <h3 class="text-xl font-semibold">Développeur Full Stack</h3>
+            <span class="bg-blue-100 text-blue-800 text-sm px-2 py-1 rounded">CDI</span>
+          </div>
+          <div class="text-gray-700 mb-4">
+            <div class="flex items-center mb-2"><span class="mr-2 font-bold">Département:</span> IT</div>
+            <div class="flex items-center mb-2"><span class="mr-2 font-bold">Date:</span> 23/08/2025</div>
+            <div class="flex items-center"><span class="mr-2 font-bold">Salaire:</span> 45k€/an</div>
+          </div>
+          <p class="text-gray-600 mb-6 line-clamp-3">Nous recherchons un développeur passionné pour rejoindre une équipe dynamique...</p>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-500">Publié il y a 3 jours</span>
+            <a href="#" class="text-blue-600 hover:underline text-sm">Voir le détail →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Stages -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h2 class="text-3xl font-bold">Stages disponibles</h2>
+          <p class="text-gray-600">Opportunités pour étudiants et jeunes diplômés</p>
+        </div>
+        <a href="/offerStage" class="border border-blue-600 text-blue-600 px-4 py-2 rounded hover:bg-blue-600 hover:text-white">
+          Voir tous les stages
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Exemple de stage -->
+        <div class="bg-white shadow-md rounded overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-bold text-blue-600">Stage Marketing Digital</h3>
+              <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">Lyon</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4">
+              <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded">Marketing</span>
+              <span class="text-gray-500 text-sm">Publié il y a 1 semaine</span>
+            </div>
+            <p class="text-gray-700 mb-4 line-clamp-3">Rejoignez notre équipe pour développer des stratégies digitales innovantes...</p>
+            <h4 class="font-medium text-sm mb-1">Compétences requises :</h4>
+            <p class="text-sm text-gray-600">SEO • Rédaction • Analytics</p>
+          </div>
+          <div class="border-t px-6 py-4 flex justify-between items-center bg-gray-50">
+            <span class="text-blue-600 font-medium">Durée: 6 mois</span>
+            <a href="#" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Voir détails</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <!-- CTA Section -->
+    <section id="cta" class="py-20 bg-gray-800 text-white">
+  <div class="container mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-6">Prêt à rejoindre notre équipe ?</h2>
+    <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto">
+      Découvrez un environnement de travail stimulant et innovant. 
+      Nous recherchons des talents passionnés pour nous accompagner dans notre croissance.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="LoginPage.html">
+        <button class="bg-white text-blue-600 hover:bg-neutral-100 min-w-[200px] font-medium py-3 px-6 rounded-lg">
+          Créer un compte
+        </button>
+      </a>
+      <a href="/offerEmpl">
+        <button class="border-white text-white hover:bg-white/20 min-w-[200px] font-medium py-3 px-6 rounded-lg border-2">
+          Voir nos offres
+        </button>
+      </a>
+    </div>
+  </div>
+</section>
+
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-white">
+  <div class="container mx-auto px-4 max-w-6xl">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold mb-4">Contactez-nous</h2>
+      <p class="text-neutral-600 max-w-2xl mx-auto">
+        Vous avez des questions concernant nos services ? N'hésitez pas à nous contacter,
+        notre équipe vous répondra dans les plus brefs délais.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <!-- Coordonnées -->
+      <div>
+        <h3 class="text-xl font-semibold mb-6">Nos coordonnées</h3>
+        <div class="space-y-6">
+          <!-- Adresse -->
+          <div class="flex items-start gap-4">
+            <div class="bg-blue-100 text-blue-600 rounded-full p-2 mt-1">
+              📍
+            </div>
+            <div>
+              <h4 class="font-medium">Adresse</h4>
+              <p class="text-neutral-600">123 Avenue de la République, 75011</p>
+            </div>
+          </div>
+
+          <!-- Téléphone -->
+          <div class="flex items-start gap-4">
+            <div class="bg-blue-100 text-blue-600 rounded-full p-2 mt-1">
+              📞
+            </div>
+            <div>
+              <h4 class="font-medium">Téléphone</h4>
+              <p class="text-neutral-600">+212 612144230</p>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="flex items-start gap-4">
+            <div class="bg-blue-100 text-blue-600 rounded-full p-2 mt-1">
+              📧
+            </div>
+            <div>
+              <h4 class="font-medium">Email</h4>
+              <p class="text-neutral-600">contact@rhflow.fr</p>
+            </div>
+          </div>
+
+          <!-- Horaires -->
+          <div class="flex items-start gap-4">
+            <div class="bg-blue-100 text-blue-600 rounded-full p-2 mt-1">
+              ⏰
+            </div>
+            <div>
+              <h4 class="font-medium">Horaires</h4>
+              <p class="text-neutral-600">Lundi au Vendredi: 9h - 18h</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire -->
+      <div>
+        <h3 class="text-xl font-semibold mb-6">Envoyez-nous un message</h3>
+        <form class="space-y-4">
+          <div>
+            <label class="block font-medium mb-1" for="name">Nom</label>
+            <input id="name" name="name" type="text" placeholder="Votre nom" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+          </div>
+
+          <div>
+            <label class="block font-medium mb-1" for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="Votre email" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+          </div>
+
+          <div>
+            <label class="block font-medium mb-1" for="subject">Objet</label>
+            <input id="subject" name="subject" type="text" placeholder="Objet de votre message" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+          </div>
+
+          <div>
+            <label class="block font-medium mb-1" for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Votre message" rows="6" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-blue-600 text-white font-medium py-3 rounded hover:bg-blue-700 transition">
+            Envoyer
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer class="bg-white border-t py-6 text-center text-sm text-gray-500">
+    &copy; 2025 RH Flow. Tous droits réservés.
+  </footer>
+
+</body>
+</html>

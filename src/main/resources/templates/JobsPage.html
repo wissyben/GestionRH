@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RH Flow</title>
+
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="@{index.css}" />
+  <style>
+	/* Variables et réinitialisation */
+	   :root {
+	     --primary: #3b82f6;
+	     --primary-dark: #2563eb;
+	     --primary-light: #60a5fa;
+	     --secondary: #2dd4bf;
+	     --danger: #ef4444;
+	     --success: #22c55e;
+	     --warning: #f59e0b;
+	     --gray-50: #f9fafb;
+	     --gray-100: #f3f4f6;
+	     --gray-200: #e5e7eb;
+	     --gray-300: #d1d5db;
+	     --gray-400: #9ca3af;
+	     --gray-500: #6b7280;
+	     --gray-600: #4b5563;
+	     --gray-700: #374151;
+	     --gray-800: #1f2937;
+	     --gray-900: #111827;
+	     --radius: 0.5rem;
+	     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	     --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+	     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+	   }
+	   /* Navbar */
+	   .navbar {
+	     background-color: white;
+	     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	     position: fixed;
+	     width: 100%;
+	     top: 0;
+	     left: 0;
+	     z-index: 50;
+	     height: 4rem;
+	   }
+	   .navbar-container {
+	     max-width: 1280px;
+	     margin: 0 auto;
+	     padding: 0 1rem;
+	   }
+	   @media (min-width: 640px) {
+	     .navbar-container {
+	       padding: 0 1.5rem;
+	     }
+	   }
+	   @media (min-width: 1024px) {
+	     .navbar-container {
+	       padding: 0 2rem;
+	     }
+	   }
+	   .navbar-content {
+	     display: flex;
+	     justify-content: space-between;
+	     height: 4rem;
+	     align-items: center;
+	   }
+	   .navbar-brand {
+	     display: flex;
+	     align-items: center;
+	   }
+	   .brand-logo {
+	     color: var(--primary);
+	     font-weight: 700;
+	     font-size: 1.5rem;
+	     text-decoration: none;
+	   }
+	   .navbar-menu {
+	     display: none;
+	   }
+	   .navbar-menu a {
+	     display: inline-flex;
+	     align-items: center;
+	     padding: 0 0.25rem;
+	     padding-top: 0.25rem;
+	     margin: 0 1rem;
+	     color: var(--gray-500);
+	     font-size: 0.875rem;
+	     font-weight: 500;
+	     text-decoration: none;
+	     transition: color 0.2s ease;
+	   }
+	   .navbar-menu a:hover {
+	     color: var(--gray-700);
+	   }
+	   .navbar-menu a.active {
+	     color: var(--primary);
+	     border-bottom: 2px solid var(--primary);
+	   }
+	   .navbar-auth {
+	     display: flex;
+	     align-items: center;
+	   }
+	   .navbar-presence {
+	     margin-right: 1rem;
+	     padding: 0.5rem 1rem;
+	     background-color: var(--gray-200);
+	     color: var(--gray-700);
+	     border: none;
+	     border-radius: 0.25rem;
+	     cursor: pointer;
+	     font-size: 0.875rem;
+	     font-weight: 500;
+	   }
+	   .navbar-user {
+	     position: relative;
+	     height: 2rem;
+	     width: 2rem;
+	     border-radius: 9999px;
+	     background-color: var(--gray-500);
+	     color: white;
+	     display: flex;
+	     align-items: center;
+	     justify-content: center;
+	     font-weight: 600;
+	     cursor: pointer;
+	   }
+	   .dropdown-content {
+	     position: absolute;
+	     right: 0;
+	     margin-top: 0.5rem;
+	     width: 14rem;
+	     background-color: white;
+	     border-radius: 0.375rem;
+	     box-shadow: var(--shadow-md);
+	     z-index: 50;
+	   }
+	   .dropdown-user {
+	     padding: 0.5rem;
+	   }
+	   .dropdown-user-name {
+	     font-weight: 500;
+	   }
+	   .dropdown-user-email {
+	     font-size: 0.875rem;
+	     color: var(--gray-500);
+	   }
+	   .dropdown-item {
+	     display: block;
+	     padding: 0.5rem 1rem;
+	     color: var(--gray-700);
+	     text-decoration: none;
+	   }
+	   .dropdown-item:hover {
+	     background-color: var(--gray-100);
+	   }
+	   .dropdown-divider {
+	     margin: 0.25rem 0;
+	     border-top: 1px solid var(--gray-200);
+	   }
+	   @media (min-width: 640px) {
+	     .navbar-menu {
+	       display: flex;
+	       margin-left: 1.5rem;
+	     }
+	   }
+	   /* Layout avec Sidebar */
+	   .app-container {
+	     display: flex;
+	     margin-top: 4rem; /* Modifié: padding-top remplacé par margin-top */
+	     min-height: calc(100vh - 4rem); /* Ajouté: pour s'assurer que le contenu remplit l'écran */
+	   }
+	   .sidebar {
+	     width: 16rem;
+	     background-color: var(--gray-800);
+	     color: white;
+	     display: none;
+	     flex-direction: column;
+	     height: calc(100vh - 4rem); /* Corrigé: hauteur fixe pour la sidebar */
+	     position: fixed; /* Ajouté: pour que la sidebar reste en place */
+	     left: 0; /* Ajouté: position à gauche */
+	     top: 4rem; /* Ajouté: sous la navbar */
+	   }
+	   .sidebar-content {
+	     overflow-y: auto;
+	     flex-grow: 1; /* Ajouté: pour que le contenu prenne toute la hauteur disponible */
+	   }
+	   .sidebar-brand {
+	     color: white;
+	     font-size: 1.25rem;
+	     font-weight: 700;
+	     padding: 1rem;
+	   }
+	   .sidebar-menu {
+	     padding: 0 0.5rem;
+	   }
+	   .sidebar-menu a {
+	     display: flex;
+	     align-items: center;
+	     padding: 0.5rem;
+	     margin: 0.25rem 0;
+	     color: var(--gray-300);
+	     font-size: 0.875rem;
+	     text-decoration: none;
+	     border-radius: 0.25rem;
+	     transition: all 0.2s ease;
+	   }
+	   .sidebar-menu a:hover {
+	     background-color: var(--gray-700);
+	     color: white;
+	   }
+	   .sidebar-menu a.active {
+	     background-color: var(--primary);
+	     color: white;
+	   }
+	   .sidebar-menu-icon {
+	     margin-right: 0.75rem;
+	     font-size: 1.25rem;
+	   }
+	   .sidebar-footer {
+	     background-color: var(--gray-700);
+	     padding: 1rem;
+	     display: flex;
+	     align-items: center;
+	   }
+	   .sidebar-user-info {
+	     margin-left: 0.75rem;
+	   }
+	   .sidebar-user-name {
+	     font-size: 0.875rem;
+	     font-weight: 500;
+	     color: white;
+	   }
+	   .sidebar-user-role {
+	     font-size: 0.75rem;
+	     color: var(--gray-300);
+	   }
+	   .main-content {
+	     flex: 1;
+	     padding: 1.5rem;
+	     margin-left: 0; /* Ajouté: aucune marge par défaut */
+	   }
+	   @media (min-width: 768px) {
+	     .sidebar {
+	       display: flex;
+	     }
+	     .main-content {
+	       margin-left: 16rem; /* Ajouté: marge à gauche pour laisser de la place à la sidebar */
+	     }
+	   }
+  </style>
+ 
+</head>
+
+<body class="bg-gray-50">
+
+	<!-- Navbar -->
+	  <nav class="navbar">
+	    <div class="navbar-container">
+	      <div class="navbar-content">
+	        <div class="navbar-brand">
+	          <a href="/" class="brand-logo">RH Flow</a>
+	        </div>
+	        <div class="navbar-auth">
+	          <div class="navbar-user" onclick="toggleDropdown()">
+	            JD
+	            <div id="userDropdown" class="dropdown-content hidden">
+	              <div class="dropdown-user">
+	                <p class="dropdown-user-name">Jean Dupont</p>
+	                <p class="dropdown-user-email">jean.dupont@example.com</p>
+	              </div>
+	              <hr class="dropdown-divider">
+	              <a href="/dashboard" class="dropdown-item">Tableau de bord</a>
+	              <hr class="dropdown-divider">
+	              <a href="/Déconnexion" class="dropdown-item" onclick="logout()">Déconnexion</a>
+	            </div>
+	          </div>
+	        </div>
+	      </div>
+	    </div>
+	  </nav>
+
+	  <div class="app-container">
+	    <!-- Sidebar -->
+	    <aside class="sidebar">
+	      <div class="sidebar-content">
+	        <nav class="sidebar-menu">
+	          <a href="/profil" class="sidebar-link">
+	            <span class="sidebar-menu-icon">🏠</span>
+	            <span>Profil</span>
+	          </a>
+	          <a href="/dashboard" class="sidebar-link">
+	            <span class="sidebar-menu-icon">📊</span>
+	            <span>Dashboard RH</span>
+	          </a>
+	          <a href="/employes" class="sidebar-link active">
+	            <span class="sidebar-menu-icon">👥</span>
+	            <span>Employés</span>
+	          </a>
+	          <a href="/ajouofrre" class="sidebar-link">
+	            <span class="sidebar-menu-icon">💼</span>
+	            <span>Offres d'emploi</span>
+	          </a>
+	          <a href="/ajouFormation" class="sidebar-link">
+	            <span class="sidebar-menu-icon">📚</span>
+	            <span>Formation</span>
+	          </a>
+	          <a href="/stagiaire" class="sidebar-link">
+	            <span class="sidebar-menu-icon">🧑‍🎓</span>
+	            <span>Stagiaires</span>
+	          </a>
+	          <a href="/candidatures" class="sidebar-link">
+	            <span class="sidebar-menu-icon">📝</span>
+	            <span>Candidats</span>
+	          </a>
+	          <a href="/conges" class="sidebar-link">
+	            <span class="sidebar-menu-icon">🌴</span>
+	            <span>Demande de Congés</span>
+	          </a>
+	          <a href="/presences" class="sidebar-link">
+	            <span class="sidebar-menu-icon">⏱</span>
+	            <span>Présence</span>
+	          </a>
+	        </nav>
+	      </div>
+	      
+	    </aside>
+    <!-- Main content -->
+    <main class="main-content">
+      <div class="max-w-7xl mx-auto p-6 space-y-6">
+
+        <!-- Barre de recherche -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+          <div class="flex flex-col md:flex-row md:items-center md:space-x-4 space-y-4 md:space-y-0">
+
+			<form class="flex items-center space-x-4" method="get" th:action="@{/offres}">
+			    <div class="relative flex-1">
+			        <svg class="absolute left-3 top-3 h-4 w-4 text-gray-400" fill="none" stroke="currentColor"><use href="#search"></use></svg>
+			        <input
+			            type="text"
+			            name="keyword"
+			            placeholder="Rechercher une offre d'emploi..."
+			            class="pl-10 w-full h-10 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+			        />
+			    </div>
+			    <select name="type" class="h-10 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm">
+			        <option value="">Tous les types</option>
+			        <option value="CDI">CDI</option>
+			        <option value="CDD">CDD</option>
+			        <option value="Stage">Stage</option>
+			        <option value="Freelance">Freelance</option>
+			    </select>
+			    <button class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700 transition">Rechercher</button>
+			</form>
+
+
+            <!-- Bouton Ajouter une offre -->
+            <button
+              class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm flex items-center hover:bg-blue-700"
+              onclick="openAddJobModal()"
+            >
+              <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor"><use href="#plus"></use></svg>
+              Ajouter une offre
+            </button>
+          </div>
+        </div>
+
+ <!-- Onglets -->
+    <div>
+      <div class="flex justify-between items-center mb-4">
+        <div class="flex space-x-2">
+          <button class="px-4 py-2 text-sm font-medium border-b-2 border-blue-600">Toutes</button>
+          <button class="px-4 py-2 text-sm text-gray-500 hover:text-gray-700">Actives</button>
+          <button class="px-4 py-2 text-sm text-gray-500 hover:text-gray-700">Inactives</button>
+        </div>
+        <div class="text-sm text-gray-500">3 offres trouvées</div>
+      </div>
+
+      <!-- Liste des offres -->
+	  <table class="min-w-full divide-y divide-gray-200">
+	    <thead class="bg-gray-50">
+	      <tr>
+	        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Titre</th>
+	        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Description</th>
+	        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date limite</th>
+	        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
+	        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Département</th>
+	        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Modifier</th>
+			<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Supprimer</th>
+	      </tr>
+	    </thead>
+	    <tbody class="bg-white divide-y divide-gray-200" th:each="offre : ${ofr}">
+	      <tr>
+	        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900" th:text="${offre.titre}">Titre</td>
+	        <td class="px-6 py-4 text-sm text-gray-500" th:text="${offre.description}">Description</td>
+	        <td class="px-6 py-4 text-sm text-gray-500" th:text="${#dates.format(offre.datelim, 'dd/MM/yyyy')}">Date limite</td>
+	        <td class="px-6 py-4 text-sm text-gray-500" th:text="${offre.type}">Type</td>
+	        <td class="px-6 py-4 text-sm text-gray-500" th:text="${offre.departement}">Département</td>
+	        <td class="px-6 py-4 text-sm">
+	          	<a th:href="@{'/offre/edit/' + ${offre.id_Offre}}" class="text-blue-600 hover:underline mr-2">Modifier</a>
+	        </td>
+			<td class="px-6 py-4 text-sm">				          
+				<a th:href="@{'/offre/delete/' + ${offre.id_Offre}}" class="text-red-600 hover:underline">Supprimer</a>
+			</td>
+	      </tr>
+	    </tbody>
+	  </table>
+
+
+	 <!--<table>
+		<tr th:each="p:${ofr}">
+      <div class="space-y-4">
+        <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow duration-200">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div class="flex items-center">
+                <h3 class="text-lg font-medium text-blue-600 mr-3">Développeur Full Stack</h3>
+                <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Active</span>
+              </div>
+              <div class="flex flex-wrap gap-4 mt-2 text-sm text-gray-500">
+                <div class="flex items-center">
+                  <svg class="mr-1 h-4 w-4 text-gray-400"><use href="#map-pin"></use></svg>
+                  Paris
+                </div>
+                <div class="flex items-center">
+                  <svg class="mr-1 h-4 w-4 text-gray-400"><use href="#calendar"></use></svg>
+                  Publié le 10 mai 2025
+                </div>
+                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">CDI</span>
+              </div>
+            </div>
+            <div class="flex space-x-2 mt-4 sm:mt-0">
+              <button class="border border-gray-300 text-gray-700 px-4 py-2 rounded-md text-sm hover:bg-gray-100 transition">
+                Modifier
+              </button>
+              <button class="bg-red-500 text-white px-4 py-2 rounded-md text-sm hover:bg-red-600 transition">
+                Désactiver
+              </button>
+            </div>
+          </div>
+          <p class="text-sm text-gray-500 mt-4 line-clamp-2">
+            Nous recherchons un développeur full-stack passionné pour rejoindre notre équipe et travailler sur des projets innovants.
+          </p>
+          <div class="mt-4 flex justify-between items-center text-sm text-gray-500">
+            <span>Département: IT</span>
+            <a href="/jobs/1" class="text-blue-600 hover:underline">Voir l'offre publique</a>
+          </div>
+        </div>
+		</tr>
+		</table>-->
+
+
+
+        <!-- Modal Ajouter une offre -->
+        <div id="addJobModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+          <div class="bg-white p-6 rounded-md w-full max-w-md mx-auto">
+            <h2 class="text-xl font-semibold">Créer une nouvelle offre d'emploi</h2>
+            <form method="post" action="/saveOffre" th:object="${newOffre}" id="addJobForm" class="mt-4">
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">Titre de l'offre</label>
+                  <input th:field="*{titre}" type="text" name="title" class="w-full p-2 border border-gray-300 rounded-md" required/>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">Description</label>
+                  <textarea th:field="*{description}"
+                    name="description"
+                    class="w-full p-2 border border-gray-300 rounded-md"
+                    required
+                  ></textarea>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">Date limite</label>
+                  <input th:field="*{datelim}"
+                    type="date"
+                    name="date"
+                    class="w-full p-2 border border-gray-300 rounded-md"
+                    required
+                  />
+                </div>
+                  <div>
+                  <label class="block text-sm font-medium text-gray-700">Departement</label>
+                  <select th:field="*{departement}" name="departement" class="w-full p-2 border border-gray-300 rounded-md" required>
+                    <option value="">Sélectionnez le departement</option>
+                    <option value="Ressources Humaines">Ressources Humaines</option>
+                    <option value="Finance et Comptabilité">Finance et Comptabilité</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Ventes / Commercial">Ventes / Commercial</option>
+                    <option value="Service Client">Service Client</option>
+                    <option value="Informatique (IT / SI)">Informatique (IT / SI)</option>
+                    <option value="Production">Production</option>
+                    <option value="Juridique">Juridique</option>
+                    <option value="Management">Management</option>
+
+                  </select>
+                </div>
+                <div>
+
+                  <label class="block text-sm font-medium text-gray-700">Type de contrat</label>
+                  <select th:field="*{type}" name="type" class="w-full p-2 border border-gray-300 rounded-md" required>
+                    <option value="">Sélectionnez le type</option>
+                    <option value="CDI">CDI</option>
+                    <option value="CDD">CDD</option>
+                    <option value="Stage">Stage</option>x
+                    <option value="Freelance">Freelance</option>
+                  </select>
+                </div>
+                <div>
+                  <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700">
+                    Publier l'offre
+                  </button>
+                </div>
+              </div>
+            </form>
+            <button
+              class="mt-4 text-gray-500 hover:text-gray-700 bg-blue-600 text-white px-4 py-2 rounded-md text-sm flex items-center hover:bg-blue-700"
+              onclick="closeAddJobModal()">
+              Fermer
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <!-- Icons -->
+    <symbol id="search" viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35M5 11a6 6 0 1112 0 6 6 0 01-12 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <!-- JavaScript -->
+  <script>
+    function openAddJobModal() {
+      document.getElementById('addJobModal').classList.remove('hidden');
+    }
+
+    function closeAddJobModal() {
+      document.getElementById('addJobModal').classList.add('hidden');
+    }
+
+  function toggleDropdown() {
+    const menu = document.getElementById("dropdownMenu");
+    menu.classList.toggle("hidden");
+  }
+
+  // (Optionnel) Fermer le menu si on clique ailleurs
+  document.addEventListener("click", function (event) {
+    const menu = document.getElementById("dropdownMenu");
+    const button = document.getElementById("userMenuButton");
+    if (!button.contains(event.target) && !menu.contains(event.target)) {
+      menu.classList.add("hidden");
+    }
+  });
+
+  function logout() {
+    // Implémente ici la logique de déconnexion
+    alert("Déconnexion réussie !");
+  }
+// Exemple de nom d'utilisateur
+const userName = "Jean Dupont";
+
+// Extraire la première lettre
+document.getElementById("userInitial").textContent = userName.charAt(0).toUpperCase();
+
+
+  </script>
+
+</body>
+
+</html>
+

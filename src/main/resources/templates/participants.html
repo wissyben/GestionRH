@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Participants - Formation</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss/dist/tailwind.min.css">
+</head>
+<body class="p-8 bg-gray-50">
+  <h1 class="text-2xl font-bold mb-4">Participants pour la formation : <span th:text="${formation.titre}"></span></h1>
+
+  <table class="min-w-full bg-white shadow rounded-lg">
+    <thead class="bg-gray-200">
+      <tr>
+        <th class="px-4 py-2">Nom</th>
+        <th class="px-4 py-2">Prénom</th>
+        <th class="px-4 py-2">Email</th>
+        <th class="px-4 py-2">Téléphone</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="employe : ${participants}" class="border-b">
+        <td class="px-4 py-2" th:text="${employe.nom_Employe}"></td>
+        <td class="px-4 py-2" th:text="${employe.prenom_Employe}"></td>
+        <td class="px-4 py-2" th:text="${employe.email_Employe}"></td>
+        <td class="px-4 py-2" th:text="${employe.telphone}"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mt-6">
+    <a href="/formations" class="text-blue-600 hover:underline">← Retour à la liste des formations</a>
+  </div>
+</body>
+</html>

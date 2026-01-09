@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Formations</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.0.3/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+	
+	/* Variables et réinitialisation */
+	   :root {
+	     --primary: #3b82f6;
+	     --primary-dark: #2563eb;
+	     --primary-light: #60a5fa;
+	     --secondary: #2dd4bf;
+	     --danger: #ef4444;
+	     --success: #22c55e;
+	     --warning: #f59e0b;
+	     --gray-50: #f9fafb;
+	     --gray-100: #f3f4f6;
+	     --gray-200: #e5e7eb;
+	     --gray-300: #d1d5db;
+	     --gray-400: #9ca3af;
+	     --gray-500: #6b7280;
+	     --gray-600: #4b5563;
+	     --gray-700: #374151;
+	     --gray-800: #1f2937;
+	     --gray-900: #111827;
+	     --radius: 0.5rem;
+	     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	     --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+	     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+	   }
+	   /* Navbar */
+	   .navbar {
+	     background-color: white;
+	     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	     position: fixed;
+	     width: 100%;
+	     top: 0;
+	     left: 0;
+	     z-index: 50;
+	     height: 4rem;
+	   }
+	   .navbar-container {
+	     max-width: 1280px;
+	     margin: 0 auto;
+	     padding: 0 1rem;
+	   }
+	   @media (min-width: 640px) {
+	     .navbar-container {
+	       padding: 0 1.5rem;
+	     }
+	   }
+	   @media (min-width: 1024px) {
+	     .navbar-container {
+	       padding: 0 2rem;
+	     }
+	   }
+	   .navbar-content {
+	     display: flex;
+	     justify-content: space-between;
+	     height: 4rem;
+	     align-items: center;
+	   }
+	   .navbar-brand {
+	     display: flex;
+	     align-items: center;
+	   }
+	   .brand-logo {
+	     color: var(--primary);
+	     font-weight: 700;
+	     font-size: 1.5rem;
+	     text-decoration: none;
+	   }
+	   .navbar-menu {
+	     display: none;
+	   }
+	   .navbar-menu a {
+	     display: inline-flex;
+	     align-items: center;
+	     padding: 0 0.25rem;
+	     padding-top: 0.25rem;
+	     margin: 0 1rem;
+	     color: var(--gray-500);
+	     font-size: 0.875rem;
+	     font-weight: 500;
+	     text-decoration: none;
+	     transition: color 0.2s ease;
+	   }
+	   .navbar-menu a:hover {
+	     color: var(--gray-700);
+	   }
+	   .navbar-menu a.active {
+	     color: var(--primary);
+	     border-bottom: 2px solid var(--primary);
+	   }
+	   .navbar-auth {
+	     display: flex;
+	     align-items: center;
+	   }
+	   .navbar-presence {
+	     margin-right: 1rem;
+	     padding: 0.5rem 1rem;
+	     background-color: var(--gray-200);
+	     color: var(--gray-700);
+	     border: none;
+	     border-radius: 0.25rem;
+	     cursor: pointer;
+	     font-size: 0.875rem;
+	     font-weight: 500;
+	   }
+	   .navbar-user {
+	     position: relative;
+	     height: 2rem;
+	     width: 2rem;
+	     border-radius: 9999px;
+	     background-color: var(--gray-500);
+	     color: white;
+	     display: flex;
+	     align-items: center;
+	     justify-content: center;
+	     font-weight: 600;
+	     cursor: pointer;
+	   }
+	   .dropdown-content {
+	     position: absolute;
+	     right: 0;
+	     margin-top: 0.5rem;
+	     width: 14rem;
+	     background-color: white;
+	     border-radius: 0.375rem;
+	     box-shadow: var(--shadow-md);
+	     z-index: 50;
+	   }
+	   .dropdown-user {
+	     padding: 0.5rem;
+	   }
+	   .dropdown-user-name {
+	     font-weight: 500;
+	   }
+	   .dropdown-user-email {
+	     font-size: 0.875rem;
+	     color: var(--gray-500);
+	   }
+	   .dropdown-item {
+	     display: block;
+	     padding: 0.5rem 1rem;
+	     color: var(--gray-700);
+	     text-decoration: none;
+	   }
+	   .dropdown-item:hover {
+	     background-color: var(--gray-100);
+	   }
+	   .dropdown-divider {
+	     margin: 0.25rem 0;
+	     border-top: 1px solid var(--gray-200);
+	   }
+	   @media (min-width: 640px) {
+	     .navbar-menu {
+	       display: flex;
+	       margin-left: 1.5rem;
+	     }
+	   }
+	   /* Layout avec Sidebar */
+	   .app-container {
+	     display: flex;
+	     margin-top: 4rem; /* Modifié: padding-top remplacé par margin-top */
+	     min-height: calc(100vh - 4rem); /* Ajouté: pour s'assurer que le contenu remplit l'écran */
+	   }
+	   .sidebar {
+	     width: 16rem;
+	     background-color: var(--gray-800);
+	     color: white;
+	     display: none;
+	     flex-direction: column;
+	     height: calc(100vh - 4rem); /* Corrigé: hauteur fixe pour la sidebar */
+	     position: fixed; /* Ajouté: pour que la sidebar reste en place */
+	     left: 0; /* Ajouté: position à gauche */
+	     top: 4rem; /* Ajouté: sous la navbar */
+	   }
+	   .sidebar-content {
+	     overflow-y: auto;
+	     flex-grow: 1; /* Ajouté: pour que le contenu prenne toute la hauteur disponible */
+	   }
+	   .sidebar-brand {
+	     color: white;
+	     font-size: 1.25rem;
+	     font-weight: 700;
+	     padding: 1rem;
+	   }
+	   .sidebar-menu {
+	     padding: 0 0.5rem;
+	   }
+	   .sidebar-menu a {
+	     display: flex;
+	     align-items: center;
+	     padding: 0.5rem;
+	     margin: 0.25rem 0;
+	     color: var(--gray-300);
+	     font-size: 0.875rem;
+	     text-decoration: none;
+	     border-radius: 0.25rem;
+	     transition: all 0.2s ease;
+	   }
+	   .sidebar-menu a:hover {
+	     background-color: var(--gray-700);
+	     color: white;
+	   }
+	   .sidebar-menu a.active {
+	     background-color: var(--primary);
+	     color: white;
+	   }
+	   .sidebar-menu-icon {
+	     margin-right: 0.75rem;
+	     font-size: 1.25rem;
+	   }
+	   .sidebar-footer {
+	     background-color: var(--gray-700);
+	     padding: 1rem;
+	     display: flex;
+	     align-items: center;
+	   }
+	   .sidebar-user-info {
+	     margin-left: 0.75rem;
+	   }
+	   .sidebar-user-name {
+	     font-size: 0.875rem;
+	     font-weight: 500;
+	     color: white;
+	   }
+	   .sidebar-user-role {
+	     font-size: 0.75rem;
+	     color: var(--gray-300);
+	   }
+	   .main-content {
+	     flex: 1;
+	     padding: 1.5rem;
+	     margin-left: 0; /* Ajouté: aucune marge par défaut */
+	   }
+	   @media (min-width: 768px) {
+	     .sidebar {
+	       display: flex;
+	     }
+	     .main-content {
+	       margin-left: 16rem; /* Ajouté: marge à gauche pour laisser de la place à la sidebar */
+	     }
+	   }
+    /* Training List */
+    .training-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .training-card {
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .training-card:hover {
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .training-card-header {
+      padding: 16px;
+      border-bottom: 1px solid #f1f1f1;
+    }
+
+    .badge-container {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 12px;
+    }
+
+    .training-type {
+      background-color: #e0f7fa;
+      color: #00796b;
+    }
+
+    .status-active {
+      background-color: #c8e6c9;
+      color: #388e3c;
+    }
+
+    .training-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .training-dates {
+      font-size: 14px;
+      color: #888;
+    }
+
+    .calendar-icon {
+      width: 16px;
+      height: 16px;
+      background-image: url('calendar-icon.svg'); /* Example icon */
+      display: inline-block;
+      margin-right: 5px;
+    }
+
+    .training-card-content {
+      padding: 16px;
+    }
+
+    .training-description {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    .training-card-footer {
+      padding: 16px;
+      border-top: 1px solid #f1f1f1;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .button {
+      background-color: #00796b;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: center;
+      font-size: 14px;
+      border: none;
+      transition: background-color 0.3s;
+    }
+
+    .button:hover {
+      background-color: #004d40;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .participants-btn {
+      background-color: #0288d1;
+    }
+
+    .edit-btn {
+      background-color: #fbc02d;
+    }
+
+    .toggle-status-btn {
+      background-color: #e57373;
+    }
+
+    .users-icon,
+    .edit-icon,
+    .trash-icon {
+      width: 16px;
+      height: 16px;
+      margin-right: 8px;
+    }
+
+    /* Dialog Modal */
+    .dialog {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+    }
+
+    .dialog-header {
+      margin-bottom: 20px;
+    }
+
+    .dialog-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .dialog-description {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .training-form .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .form-checkbox {
+      width: 16px;
+      height: 16px;
+    }
+
+    .dialog-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .cancel-btn,
+    .submit-btn {
+      background-color: #0288d1;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .cancel-btn:hover,
+    .submit-btn:hover {
+      background-color: #004d40;
+    }
+
+    
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th,
+    .table td {
+      padding: 10px;
+      text-align: left;
+      border: 1px solid #ccc;
+    }
+
+    .table th {
+      background-color: #f1f1f1;
+    }
+
+    .table tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    
+  </style>
+</head>
+<body class="bg-gray-50">
+
+	<!-- Navbar -->
+		  <nav class="navbar">
+		    <div class="navbar-container">
+		      <div class="navbar-content">
+		        <div class="navbar-brand">
+		          <a href="/" class="brand-logo">RH Flow</a>
+		        </div>
+		        <div class="navbar-auth">
+		          <div class="navbar-user" onclick="toggleDropdown()">
+		            JD
+		            <div id="userDropdown" class="dropdown-content hidden">
+		              <div class="dropdown-user">
+		                <p class="dropdown-user-name">Jean Dupont</p>
+		                <p class="dropdown-user-email">jean.dupont@example.com</p>
+		              </div>
+		              <hr class="dropdown-divider">
+		              <a href="/dashboard" class="dropdown-item">Tableau de bord</a>
+		              <hr class="dropdown-divider">
+		              <a href="/Déconnexion" class="dropdown-item" onclick="logout()">Déconnexion</a>
+		            </div>
+		          </div>
+		        </div>
+		      </div>
+		    </div>
+		  </nav>
+
+		  <div class="app-container">
+		    <!-- Sidebar -->
+		    <aside class="sidebar">
+		      <div class="sidebar-content">
+		        <nav class="sidebar-menu">
+		          <a href="/profil" class="sidebar-link">
+		            <span class="sidebar-menu-icon">🏠</span>
+		            <span>Profil</span>
+		          </a>
+		          <a href="/dashboard" class="sidebar-link">
+		            <span class="sidebar-menu-icon">📊</span>
+		            <span>Dashboard RH</span>
+		          </a>
+		          <a href="/employes" class="sidebar-link active">
+		            <span class="sidebar-menu-icon">👥</span>
+		            <span>Employés</span>
+		          </a>
+		          <a href="/ajouofrre" class="sidebar-link">
+		            <span class="sidebar-menu-icon">💼</span>
+		            <span>Offres d'emploi</span>
+		          </a>
+		          <a href="/ajouFormation" class="sidebar-link">
+		            <span class="sidebar-menu-icon">📚</span>
+		            <span>Formation</span>
+		          </a>
+		          <a href="/stagiaire" class="sidebar-link">
+		            <span class="sidebar-menu-icon">🧑‍🎓</span>
+		            <span>Stagiaires</span>
+		          </a>
+		          <a href="/candidatures" class="sidebar-link">
+		            <span class="sidebar-menu-icon">📝</span>
+		            <span>Candidats</span>
+		          </a>
+		          <a href="/conges" class="sidebar-link">
+		            <span class="sidebar-menu-icon">🌴</span>
+		            <span>Demande de Congés</span>
+		          </a>
+		          <a href="/presences" class="sidebar-link">
+		            <span class="sidebar-menu-icon">⏱</span>
+		            <span>Présence</span>
+		          </a>
+		        </nav>
+		      </div>
+		      
+		    </aside>
+
+<main class="main-content">
+  <div class="container mx-auto p-6">
+    <!-- Search and Actions Card -->
+    <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+		<form action="/formations" method="get">
+		  <div class="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-4 md:items-center">
+		    
+		    <div class="flex-1 relative">
+		      <input type="text" name="keyword" placeholder="Rechercher une formation..." 
+		             class="pl-10 h-10 w-full border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500">
+		    </div>
+
+		    <div class="flex space-x-2">
+		      <select name="type" class="h-10 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+		        <option value="">Tous les types</option>
+		        <option value="En ligne">En ligne</option>
+		        <option value="Présentiel">Présentiel</option>
+		        <option value="Atelier">Atelier</option>
+		      </select>
+		      
+		      <button type="submit" class="flex items-center bg-blue-500 text-white px-4 py-2 rounded-md"> 
+		        Rechercher
+		      </button>
+		      
+		      <button type="button" class="flex items-center bg-blue-500 text-white px-4 py-2 rounded-md" onclick="openDialog()">
+		        <svg class="h-4 w-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+		          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+		        </svg>
+		        Ajouter une formation
+		      </button>
+		    </div>
+		    
+		  </div>
+		</form>
+
+    </div>
+
+    <!-- Tabs and Results -->
+    <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+      <div class="flex justify-between items-center mb-4">
+        <div class="flex space-x-4">
+          <button class="text-sm text-blue-500">Toutes</button>
+          <button class="text-sm text-blue-500">Actives</button>
+          <button class="text-sm text-blue-500">Inactives</button>
+        </div>
+        <div class="text-sm text-gray-500">3 formations trouvées</div>
+      </div>
+
+      <!-- Tab Content (Active Trainings) -->
+	  <div th:each="formation : ${formations}" class="bg-white p-6 rounded-lg shadow-md mb-6">
+	    <div class="training-card">
+	      <div class="training-card-header">
+	        <div class="badge-container">
+	          <span class="badge training-type" th:text="${formation.type}">En ligne</span>
+			  <span th:text="${formation.status}"
+			        th:classappend="${formation.status == 'Active'} ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'"
+			        class="px-2 py-1 rounded-full text-sm font-semibold">
+			  </span>
+	        </div>
+	        <h3 class="training-title" th:text="${formation.titre}">Formation en Management</h3>
+	        <p class="training-dates">
+	          <span class="calendar-icon"></span>
+	          <span th:text="${#dates.format(formation.date_debut, 'dd/MM/yyyy')} + ' - ' + ${#dates.format(formation.date_fin, 'dd/MM/yyyy')}">
+	            01/01/2025 - 31/01/2025
+	          </span>
+	        </p>
+	      </div>
+	      <div class="training-card-content">
+	        <p class="training-description" th:text="${formation.description}">
+	          Formation pour améliorer les compétences en gestion d'équipe.
+	        </p>
+	      </div>
+	      <div class="training-card-footer">
+			<a th:href="@{/formation/{id}/participants(id=${formation.id_Formation})}" class="button participants-btn">
+			    Voir les participants
+			</a>
+	        <div class="button-group">
+				<a th:href="@{/formations/modifier(id=${formation.id_Formation})}" class="button edit-btn">
+				  <span class="edit-icon"></span> Modifier
+				</a>
+				<a th:if="${formation.status == 'Active'}"
+				   th:href="@{/formations/toggle-status(id=${formation.id_Formation})}"
+				   class="button toggle-status-btn">
+				  <span class="trash-icon"></span> Désactiver
+				</a>
+	        </div>
+	      </div>
+	    </div>
+	  </div>
+
+
+    <!-- Participants Modal -->
+    <div class="dialog" id="participantsModal">
+      <div class="dialog-header">
+        <h2 class="dialog-title">Liste des participants</h2>
+        <p class="dialog-description">Voici les participants inscrits à cette formation.</p>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Rôle</th>
+          </tr>
+        </thead>
+        <tbody id="participantsTableBody">
+          <!-- Participants will be injected here -->
+        </tbody>
+      </table>
+      <div class="mt-4">
+        <button class="button" onclick="closeParticipantsModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialog Modal for Training Form -->
+  <maindiv class="dialog" id="trainingDialog">
+    <div class="dialog-header">
+      <h2 class="dialog-title">Créer une nouvelle formation</h2>
+      <p class="dialog-description">Remplissez le formulaire ci-dessous pour ajouter une nouvelle formation.</p>
+    </div>
+    <form method="post" action="/saveFormation" th:object="${newFormation}" class="training-form">
+      <div class="form-group">
+        <label for="title" class="form-label">Titre de la formation</label>
+        <input th:field="*{titre}" type="text" id="title" class="form-input" placeholder="Ex: Formation en management d'équipe" />
+      </div>
+	  <div class="form-group">
+	          <label for="title" class="form-label">link de la formation</label>
+	          <input th:field="*{link}" type="text" id="link" class="form-input" placeholder="Ex: Ajouter link " />
+	  </div>
+      <div class="form-group">
+        <label for="description" class="form-label">Description</label>
+        <textarea th:field="*{description}" id="description" class="form-input" placeholder="Décrivez le contenu et les objectifs de la formation"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="type" class="form-label">Type de formation</label>
+        <select th:field="*{type}" id="type" class="form-select">
+          <option value="En ligne">En ligne</option>
+          <option value="Présentiel">Présentiel</option>
+          <option value="Atelier">Atelier</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="start-date" class="form-label">Date de début</label>
+        <input th:field="*{date_debut}" type="date" id="start-date" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label for="end-date" class="form-label">Date de fin</label>
+        <input th:field="*{date_fin}" type="date" id="end-date" class="form-input" />
+      </div>
+	  <div class="form-group">
+	         <label for="type" class="form-label">Type de formation</label>
+	         <select th:field="*{status}" id="status" class="form-select">
+	           <option value="Active">Active</option>
+	           <option value="Inactive">Inactive</option>
+	        </select>
+	   </div>
+       
+      <div class="dialog-footer">
+        <button type="button" class="button cancel-btn" onclick="closeDialog()">Annuler</button>
+        <button type="submit" class="button submit-btn">Créer</button>
+      </div>
+    </form>
+	</main>
+  </div>
+
+  <script>
+    // Open dialog to add a new training
+    function openDialog() {
+      document.getElementById('trainingDialog').style.display = 'block';
+    }
+
+    // Close dialog
+    function closeDialog() {
+      document.getElementById('trainingDialog').style.display = 'none';
+    }
+
+    // Show participants list (for demonstration purposes)
+    function showParticipants() {
+      alert("Here you would show the list of participants!");
+    }
+ // Simulated participant data
+    const participants = [
+      { name: 'Alice Dupont', email: 'alice.dupont@example.com', role: 'Manager' },
+      { name: 'Bob Martin', email: 'bob.martin@example.com', role: 'Développeur' },
+      { name: 'Carla Lefevre', email: 'carla.lefevre@example.com', role: 'Designer' },
+      { name: 'David Perrin', email: 'david.perrin@example.com', role: 'Chef de projet' }
+    ];
+
+    // Display participants in the modal
+    function showParticipants() {
+      const tableBody = document.getElementById('participantsTableBody');
+      tableBody.innerHTML = ''; // Clear existing table data
+
+      // Loop through participants data and create table rows
+      participants.forEach(participant => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${participant.name}</td>
+          <td>${participant.email}</td>
+          <td>${participant.role}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+
+      // Open the modal
+      document.getElementById('participantsModal').style.display = 'block';
+    }
+
+    // Close the participants modal
+    function closeParticipantsModal() {
+      document.getElementById('participantsModal').style.display = 'none';
+    }
+
+
+  </script>
+</body>
+</html>
+
+
+

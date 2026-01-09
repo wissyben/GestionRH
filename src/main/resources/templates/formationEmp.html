@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes Formations | RH Flow</title>
+  <style>
+    /* Variables et réinitialisation */
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --primary-light: #60a5fa;
+      --secondary: #2dd4bf;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --radius: 0.5rem;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--gray-100);
+      color: var(--gray-800);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: white;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 50;
+    }
+
+    .navbar-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .navbar-container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .navbar-container {
+        padding: 0 2rem;
+      }
+    }
+
+    .navbar-content {
+      display: flex;
+      justify-content: space-between;
+      height: 4rem;
+      align-items: center;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-logo {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.5rem;
+      text-decoration: none;
+    }
+
+    .navbar-auth {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .navbar-presence {
+      padding: 0.5rem 1rem;
+      background-color: var(--gray-200);
+      color: var(--gray-700);
+      border: none;
+      border-radius: 0.25rem;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .navbar-presence:hover {
+      background-color: var(--gray-300);
+    }
+
+    .navbar-user {
+      position: relative;
+      height: 2rem;
+      width: 2rem;
+      border-radius: 9999px;
+      background-color: var(--gray-500);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dropdown-content {
+      position: absolute;
+      right: 0;
+      margin-top: 0.5rem;
+      width: 14rem;
+      background-color: white;
+      border-radius: 0.375rem;
+      box-shadow: var(--shadow-md);
+      z-index: 50;
+    }
+
+    .dropdown-user {
+      padding: 0.5rem;
+    }
+
+    .dropdown-user-name {
+      font-weight: 500;
+    }
+
+    .dropdown-user-email {
+      font-size: 0.875rem;
+      color: var(--gray-500);
+    }
+
+    .dropdown-item {
+      display: block;
+      padding: 0.5rem 1rem;
+      color: var(--gray-700);
+      text-decoration: none;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--gray-100);
+    }
+
+    .dropdown-divider {
+      margin: 0.25rem 0;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    /* Layout avec Sidebar */
+    .app-container {
+      display: flex;
+      padding-top: 4rem;
+      height: 100vh;
+    }
+
+    .sidebar {
+      width: 16rem;
+      background-color: var(--gray-800);
+      color: white;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      height: calc(100vh - 4rem);
+    }
+
+    .sidebar-content {
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      color: white;
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 1rem;
+    }
+
+    .sidebar-menu {
+      padding: 0 0.5rem;
+    }
+
+    .sidebar-menu a {
+      display: flex;
+      align-items: center;
+      padding: 0.5rem;
+      margin: 0.25rem 0;
+      color: var(--gray-300);
+      font-size: 0.875rem;
+      text-decoration: none;
+      border-radius: 0.25rem;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-menu a:hover {
+      background-color: var(--gray-700);
+      color: white;
+    }
+
+    .sidebar-menu a.active {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .sidebar-menu-icon {
+      margin-right: 0.75rem;
+      font-size: 1.25rem;
+    }
+
+    .sidebar-footer {
+      background-color: var(--gray-700);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .sidebar-user-info {
+      margin-left: 0.75rem;
+    }
+
+    .sidebar-user-name {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: white;
+    }
+
+    .sidebar-user-role {
+      font-size: 0.75rem;
+      color: var(--gray-300);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 768px) {
+      .sidebar {
+        display: flex;
+      }
+
+    }
+
+    /* Page Content */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+
+    /* Onglets */
+    .tabs-container {
+      background-color: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .tabs-header {
+      display: flex;
+      border-bottom: 1px solid var(--gray-200);
+      background-color: var(--gray-50);
+    }
+
+    .tab {
+      padding: 1rem 1.5rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: all 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab:hover {
+      color: var(--gray-900);
+    }
+
+    .tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+      padding: 1.5rem;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Cards et cours */
+    .training-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .training-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .training-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .training-card {
+      background-color: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .training-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .training-image {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background-color: var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .training-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .training-content {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .training-badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-recommended {
+      background-color: #fef3c7;
+      color: #d97706;
+    }
+
+    .badge-new {
+      background-color: #dcfce7;
+      color: #16a34a;
+    }
+
+    .badge-mandatory {
+      background-color: #fee2e2;
+      color: #dc2626;
+    }
+
+    .badge-completed {
+      background-color: #dbeafe;
+      color: #2563eb;
+    }
+
+    .training-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin-bottom: 0.5rem;
+    }
+
+    .training-description {
+      color: var(--gray-600);
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .training-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      color: var(--gray-500);
+      margin-bottom: 1rem;
+    }
+
+    .training-duration {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .training-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .training-status {
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .progress-container {
+      width: 100%;
+      height: 0.375rem;
+      background-color: var(--gray-200);
+      border-radius: 9999px;
+      margin-top: 0.5rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      border-radius: 9999px;
+      background-color: var(--primary);
+    }
+
+    /* Notifications */
+    .notification-list {
+      margin-bottom: 1.5rem;
+    }
+
+    .notification-item {
+      padding: 1rem;
+      background-color: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .notification-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .notification-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      background-color: var(--gray-100);
+      border-radius: 9999px;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .icon-mandatory {
+      background-color: #fee2e2;
+      color: #dc2626;
+    }
+
+    .icon-new {
+      background-color: #dcfce7;
+      color: #16a34a;
+    }
+
+    .icon-reminder {
+      background-color: #fef3c7;
+      color: #d97706;
+    }
+
+    .notification-content {
+      flex: 1;
+    }
+
+    .notification-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--gray-900);
+    }
+
+    .notification-text {
+      color: var(--gray-600);
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .notification-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .notification-date {
+      font-size: 0.75rem;
+      color: var(--gray-500);
+    }
+
+    .notification-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* Calendrier des formations */
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .calendar-title {
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+
+    .calendar-nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .calendar-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .calendar-table th {
+      background-color: var(--gray-100);
+      padding: 0.75rem;
+      font-weight: 500;
+      color: var(--gray-700);
+      border: 1px solid var(--gray-200);
+      text-align: center;
+    }
+
+    .calendar-table td {
+      padding: 0.75rem;
+      border: 1px solid var(--gray-200);
+      vertical-align: top;
+      height: 100px;
+    }
+
+    .calendar-date {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gray-700);
+      margin-bottom: 0.5rem;
+    }
+
+    .calendar-event {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      border-radius: 0.25rem;
+      margin-bottom: 0.25rem;
+      cursor: pointer;
+    }
+
+    .calendar-event:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    /* Certificats */
+    .certificate-card {
+      background-color: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .certificate-icon {
+      width: 4rem;
+      height: 4rem;
+      background-color: var(--gray-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .certificate-content {
+      flex: 1;
+    }
+
+    .certificate-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--gray-900);
+    }
+
+    .certificate-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.875rem;
+      color: var(--gray-600);
+      margin-bottom: 0.5rem;
+    }
+
+    .certificate-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* Boutons */
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--gray-200);
+      color: var(--gray-700);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--gray-300);
+    }
+
+    .btn-sm {
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--gray-300);
+      color: var(--gray-700);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--gray-100);
+    }
+
+    /* Utils */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-content">
+        <div class="navbar-brand">
+          <a href="/" class="brand-logo">RH Flow</a>
+        </div>
+        <div class="navbar-auth">
+        
+          <div class="navbar-user" onclick="toggleDropdown()">
+            JD
+            <div id="userDropdown" class="dropdown-content hidden">
+              <div class="dropdown-user">
+                <p class="dropdown-user-name">Jean Dupont</p>
+                <p class="dropdown-user-email">jean.dupont@example.com</p>
+              </div>
+              <hr class="dropdown-divider">
+              <a href="/dashboard" class="dropdown-item">Tableau de bord</a>
+              <hr class="dropdown-divider">
+              <a href="/Déconnexion" class="dropdown-item" onclick="logout()">Déconnexion</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-content">
+        <nav class="sidebar-menu">
+          <a href="/profil" class="sidebar-link">
+            <span class="sidebar-menu-icon">🏠</span>
+            <span>Profil</span>
+          </a>
+          <a href="missionEmp.html" class="sidebar-link">
+            <span class="sidebar-menu-icon">💼</span>
+            <span>Mission</span>
+          </a>
+          <a href="/conges/nouveau" class="sidebar-link">
+            <span class="sidebar-menu-icon">🌴</span>
+            <span>Demande de Congés</span>
+          </a>
+          <a href="Attendance.html" class="sidebar-link">
+            <span class="sidebar-menu-icon">⏱</span>
+            <span>Présence</span>
+          </a>
+          <a href="Diplome.html" class="sidebar-link">
+            <span class="sidebar-menu-icon">🎓</span>
+            <span>Diplômes</span>
+          </a>
+          <a href="/afficherFormation" class="sidebar-link">
+            <span class="sidebar-menu-icon">📝</span>
+            <span>Formation</span>
+          </a>
+        </nav>
+      </div>
+    
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header">
+        <h1 class="page-title">Les Formations</h1>
+      </div>
+
+      <!-- Onglets de navigation -->
+      <div class="tabs-container">
+         <div class="tabs-header">
+          <div class="tab active" onclick="openTab('courses')">Cours en ligne</div>
+        </div>
+
+        <!-- Onglet Notifications 
+        <div id="notifications" class="tab-content active">
+          <div class="notification-list">
+            <div class="notification-item">
+              <div class="notification-icon icon-mandatory">⚠️</div>
+              <div class="notification-content">
+                <div class="notification-title">Formation obligatoire : Sécurité des données</div>
+                <div class="notification-text">Vous devez compléter cette formation avant le 30/06/2025. Cette formation est requise pour tous les employés du département Informatique.</div>
+                <div class="notification-meta">
+                  <div class="notification-date">Reçu le 15/05/2025</div>
+                  <div class="notification-actions">
+                    <a href="#" class="btn btn-sm btn-outline">Ignorer</a>
+                    <a href="#" class="btn btn-sm btn-primary" onclick="openTab('courses')">Commencer</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="notification-item">
+              <div class="notification-icon icon-new">🎉</div>
+              <div class="notification-content">
+                <div class="notification-title">Nouvelle formation disponible : React 19 - Nouveautés</div>
+                <div class="notification-text">Une nouvelle formation sur les dernières fonctionnalités de React 19 est maintenant disponible. Cette formation est recommandée pour votre poste actuel.</div>
+                <div class="notification-meta">
+                  <div class="notification-date">Reçu le 12/05/2025</div>
+                  <div class="notification-actions">
+                    <a href="#" class="btn btn-sm btn-outline">Ignorer</a>
+                    <a href="#" class="btn btn-sm btn-primary" onclick="openTab('courses')">Voir</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="notification-item">
+              <div class="notification-icon icon-reminder">⏰</div>
+              <div class="notification-content">
+                <div class="notification-title">Rappel : Workshop Leadership & Communication</div>
+                <div class="notification-text">N'oubliez pas le workshop en présentiel prévu le 20/05/2025 de 14h à 17h, salle de conférence A. Votre présence a été confirmée.</div>
+                <div class="notification-meta">
+                  <div class="notification-date">Reçu le 10/05/2025</div>
+                  <div class="notification-actions">
+                    <a href="#" class="btn btn-sm btn-outline">Ajouter au calendrier</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>-->
+
+        <!-- Onglet Cours en ligne -->
+        <div id="courses" class="tab-content">
+          <div class="training-grid">
+            <!-- Formation 1 -->
+            <div class="training-card">
+              <div class="training-image">
+                <img src="https://images.unsplash.com/photo-1588702547919-26089e690ecc?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGRhdGElMjBzZWN1cml0eXxlbnwwfHwwfHx8MA%3D%3D" alt="Sécurité des données">
+              </div>
+              <div class="training-content">
+                <span class="training-badge badge-mandatory">Obligatoire</span>
+                <h3 class="training-title">Sécurité des données</h3>
+                <p class="training-description">Apprenez les meilleures pratiques pour protéger les données sensibles et respecter le RGPD dans votre travail quotidien.</p>
+                <div class="training-meta">
+                  <div class="training-duration">⏱ 2 heures</div>
+                  <div>Date limite: 30/06/2025</div>
+                </div>
+                <div class="training-footer">
+                  <div class="training-status">Non commencé</div>
+                  <a href="https://cognitiveclass.ai/courses/introduction-to-cloud" class="btn btn-sm btn-primary">Commencer</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formation 2 -->
+            <div class="training-card">
+              <div class="training-image">
+                <img src="https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhY3R8ZW58MHx8MHx8fDA%3D" alt="React 19 - Nouveautés">
+              </div>
+              <div class="training-content">
+                <span class="training-badge badge-new">Nouveau</span>
+                <h3 class="training-title">React 19 - Nouveautés</h3>
+                <p class="training-description">Découvrez les nouvelles fonctionnalités de React 19 et comment les intégrer dans vos projets existants.</p>
+                <div class="training-meta">
+                  <div class="training-duration">⏱ 3 heures</div>
+                  <div>Publié le 10/05/2025</div>
+                </div>
+                <div class="training-footer">
+                  <div class="training-status">Non commencé</div>
+                  <a href="https://cognitiveclass.ai/courses/build-a-covid-dashboard-with-react" class="btn btn-sm btn-primary">Commencer</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formation 3 -->
+            <div class="training-card">
+              <div class="training-image">
+                <img src="https://images.unsplash.com/photo-1584949091598-c31daaaa4aa9?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGRldmVsb3BlcnxlbnwwfHwwfHx8MA%3D%3D" alt="TypeScript avancé">
+              </div>
+              <div class="training-content">
+                <span class="training-badge badge-recommended">Recommandé</span>
+                <h3 class="training-title">TypeScript avancé</h3>
+                <p class="training-description">Maîtrisez les fonctionnalités avancées de TypeScript pour améliorer la qualité et la maintenabilité de votre code.</p>
+                <div class="training-meta">
+                  <div class="training-duration">⏱ 5 heures</div>
+                  <div>15 modules</div>
+                </div>
+                <div class="training-status">
+                  En cours (40%)
+                  <div class="progress-container">
+                    <div class="progress-bar" style="width: 40%"></div>
+                  </div>
+                </div>
+                <div class="training-footer" style="margin-top: 0.75rem;">
+                  <a href="https://cognitiveclass.ai/courses/building-ai-powered-chatbots-without-programming" class="btn btn-sm btn-primary">Continuer</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formation 4 -->
+            <div class="training-card">
+              <div class="training-image">
+                <img src="https://images.unsplash.com/photo-1472289065668-ce650ac443d2?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8bGVhZGVyc2hpcHxlbnwwfHwwfHx8MA%3D%3D" alt="Leadership & Communication">
+              </div>
+              <div class="training-content">
+                <span class="training-badge badge-recommended">Recommandé</span>
+                <h3 class="training-title">Leadership & Communication</h3>
+                <p class="training-description">Développez vos compétences en leadership et en communication pour mieux collaborer en équipe et diriger des projets.</p>
+                <div class="training-meta">
+                  <div class="training-duration">⏱ 8 heures</div>
+                  <div>Workshop présentiel + modules en ligne</div>
+                </div>
+                <div class="training-footer">
+                  <div class="training-status">Non commencé</div>
+                  <a href="https://cognitiveclass.ai/courses/building-ai-powered-chatbots-without-programming" class="btn btn-sm btn-primary">Détails</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formation 5 -->
+            <div class="training-card">
+              <div class="training-image">
+                <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29kZXxlbnwwfHwwfHx8MA%3D%3D" alt="Clean Code & Design Patterns">
+              </div>
+              <div class="training-content">
+                <span class="training-badge badge-recommended">Recommandé</span>
+                <h3 class="training-title">Clean Code & Design Patterns</h3>
+                <p class="training-description">Apprenez à écrire un code propre, maintenable et à appliquer les patterns de conception les plus utiles.</p>
+                <div class="training-meta">
+                  <div class="training-duration">⏱ 6 heures</div>
+                  <div>20 modules</div>
+                </div>
+                <div class="training-footer">
+                  <div class="training-status">Non commencé</div>
+                  <a href="https://cognitiveclass.ai/courses/ai-calorie-coach-image-based-nutrition-guide-with-llama-3-2" class="btn btn-sm btn-primary">Commencer</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formation 6 -->
+            <div class="training-card">
+              <div class="training-image">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8ZGV2ZWxvcG1lbnR8ZW58MHx8MHx8fDA%3D" alt="Optimisation des performances Web">
+              </div>
+              <div class="training-content">
+                <span class="training-badge badge-completed">Terminé</span>
+                <h3 class="training-title">Optimisation des performances Web</h3>
+                <p class="training-description">Techniques avancées pour améliorer les performances, l'accessibilité et l'expérience utilisateur de vos applications web.</p>
+                <div class="training-meta">
+                  <div class="training-duration">⏱ 4 heures</div>
+                  <div>Terminé le 25/04/2025</div>
+                </div>
+                <div class="training-status">
+                  Terminé (100%)
+                  <div class="progress-container">
+                    <div class="progress-bar" style="width: 100%"></div>
+                  </div>
+                </div>
+                <div class="training-footer" style="margin-top: 0.75rem;">
+                  <a href="#" class="btn btn-sm btn-secondary">Revoir</a>
+                </div>
+              </div>
+            </div>
+			
+          </div>
+        </div>
+		
+
+        <!-- Onglet Calendrier 
+        <div id="calendar" class="tab-content">
+          <div class="calendar-header">
+            <div class="calendar-title">Mai 2025</div>
+            <div class="calendar-nav">
+              <button class="btn btn-sm btn-outline">◀ Avril</button>
+              <button class="btn btn-sm btn-outline">Juin ▶</button>
+            </div>
+          </div>
+          <table class="calendar-table">
+            <thead>
+              <tr>
+                <th>Lun</th>
+                <th>Mar</th>
+                <th>Mer</th>
+                <th>Jeu</th>
+                <th>Ven</th>
+                <th>Sam</th>
+                <th>Dim</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="calendar-date">29</div>
+                </td>
+                <td>
+                  <div class="calendar-date">30</div>
+                </td>
+                <td>
+                  <div class="calendar-date">1</div>
+                </td>
+                <td>
+                  <div class="calendar-date">2</div>
+                </td>
+                <td>
+                  <div class="calendar-date">3</div>
+                </td>
+                <td>
+                  <div class="calendar-date">4</div>
+                </td>
+                <td>
+                  <div class="calendar-date">5</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="calendar-date">6</div>
+                </td>
+                <td>
+                  <div class="calendar-date">7</div>
+                </td>
+                <td>
+                  <div class="calendar-date">8</div>
+                </td>
+                <td>
+                  <div class="calendar-date">9</div>
+                </td>
+                <td>
+                  <div class="calendar-date">10</div>
+                  <div class="calendar-event">Formation React 19 publiée</div>
+                </td>
+                <td>
+                  <div class="calendar-date">11</div>
+                </td>
+                <td>
+                  <div class="calendar-date">12</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="calendar-date">13</div>
+                </td>
+                <td>
+                  <div class="calendar-date">14</div>
+                </td>
+                <td>
+                  <div class="calendar-date">15</div>
+                  <div class="calendar-event">Formation Sécurité des données</div>
+                </td>
+                <td>
+                  <div class="calendar-date">16</div>
+                </td>
+                <td>
+                  <div class="calendar-date">17</div>
+                  <div class="calendar-event">Aujourd'hui</div>
+                </td>
+                <td>
+                  <div class="calendar-date">18</div>
+                </td>
+                <td>
+                  <div class="calendar-date">19</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="calendar-date">20</div>
+                  <div class="calendar-event">Workshop Leadership (14h-17h)</div>
+                </td>
+                <td>
+                  <div class="calendar-date">21</div>
+                </td>
+                <td>
+                  <div class="calendar-date">22</div>
+                </td>
+                <td>
+                  <div class="calendar-date">23</div>
+                </td>
+                <td>
+                  <div class="calendar-date">24</div>
+                </td>
+                <td>
+                  <div class="calendar-date">25</div>
+                </td>
+                <td>
+                  <div class="calendar-date">26</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="calendar-date">27</div>
+                </td>
+                <td>
+                  <div class="calendar-date">28</div>
+                </td>
+                <td>
+                  <div class="calendar-date">29</div>
+                </td>
+                <td>
+                  <div class="calendar-date">30</div>
+                </td>
+                <td>
+                  <div class="calendar-date">31</div>
+                </td>
+                <td>
+                  <div class="calendar-date">1</div>
+                </td>
+                <td>
+                  <div class="calendar-date">2</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>-->
+
+        <!-- Onglet Certificats 
+        <div id="certificates" class="tab-content">
+          <div class="certificate-card">
+            <div class="certificate-icon">🏆</div>
+            <div class="certificate-content">
+              <h3 class="certificate-title">Optimisation des performances Web</h3>
+              <div class="certificate-details">
+                <div>Date d'obtention: 25/04/2025</div>
+                <div>•</div>
+                <div>Score: 98/100</div>
+                <div>•</div>
+                <div>Validité: Permanente</div>
+              </div>
+              <div class="certificate-actions">
+                <a href="#" class="btn btn-sm btn-outline">Télécharger PDF</a>
+                <a href="#" class="btn btn-sm btn-primary">Partager sur LinkedIn</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="certificate-card">
+            <div class="certificate-icon">🏆</div>
+            <div class="certificate-content">
+              <h3 class="certificate-title">JavaScript avancé - ES2025 et au-delà</h3>
+              <div class="certificate-details">
+                <div>Date d'obtention: 18/03/2025</div>
+                <div>•</div>
+                <div>Score: 95/100</div>
+                <div>•</div>
+                <div>Validité: Permanente</div>
+              </div>
+              <div class="certificate-actions">
+                <a href="#" class="btn btn-sm btn-outline">Télécharger PDF</a>
+                <a href="#" class="btn btn-sm btn-primary">Partager sur LinkedIn</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="certificate-card">
+            <div class="certificate-icon">🏆</div>
+            <div class="certificate-content">
+              <h3 class="certificate-title">Git & GitHub - Workflow professionnel</h3>
+              <div class="certificate-details">
+                <div>Date d'obtention: 15/02/2025</div>
+                <div>•</div>
+                <div>Score: 90/100</div>
+                <div>•</div>
+                <div>Validité: Permanente</div>
+              </div>
+              <div class="certificate-actions">
+                <a href="#" class="btn btn-sm btn-outline">Télécharger PDF</a>
+                <a href="#" class="btn btn-sm btn-primary">Partager sur LinkedIn</a>
+              </div>
+            </div>
+          </div>
+        </div>-->
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Gestion des onglets
+    function openTab(tabName) {
+      const tabs = document.querySelectorAll('.tab');
+      const tabContents = document.querySelectorAll('.tab-content');
+      
+      // Masquer tous les contenus et désactiver tous les onglets
+      tabContents.forEach(content => {
+        content.classList.remove('active');
+      });
+      
+      tabs.forEach(tab => {
+        tab.classList.remove('active');
+      });
+      
+      // Activer l'onglet sélectionné
+      document.getElementById(tabName).classList.add('active');
+      
+      // Trouver et activer l'en-tête d'onglet correspondant
+      tabs.forEach(tab => {
+        if (tab.innerText.toLowerCase().includes(tabName) || 
+            (tabName === 'courses' && tab.innerText.toLowerCase().includes('cours'))) {
+          tab.classList.add('active');
+        }
+      });
+    }
+    
+    // Fonctions pour le dropdown
+    function toggleDropdown() {
+      document.getElementById('userDropdown').classList.toggle('hidden');
+    }
+    
+    // Fermer dropdown quand on clique ailleurs
+    window.addEventListener('click', function(event) {
+      const dropdown = document.getElementById('userDropdown');
+      const userButton = document.querySelector('.navbar-user');
+      
+      if (dropdown && !dropdown.classList.contains('hidden') && 
+          userButton && !userButton.contains(event.target) && 
+          !dropdown.contains(event.target)) {
+        dropdown.classList.add('hidden');
+      }
+    });
+    
+    // Fonction pour le modal de présence
+    function toggleAttendanceModal() {
+      alert('Fonctionnalité de pointage à implémenter');
+    }
+    
+    // Fonction de déconnexion
+    function logout() {
+      alert('Déconnexion en cours...');
+      // Dans une application réelle, rediriger vers la page de déconnexion
+    }
+  </script>
+</body>
+</html>

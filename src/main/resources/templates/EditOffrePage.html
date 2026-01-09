@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modifier l'Offre</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-10">
+  <div class="max-w-2xl mx-auto bg-white p-6 rounded shadow">
+    <h2 class="text-2xl font-bold mb-6 text-center text-blue-600">Modifier l'offre</h2>
+
+    <form th:action="@{/offre/update}" th:object="${offre}" method="post" class="space-y-4">
+      <input type="hidden" th:field="*{id_Offre}" />
+
+      <div>
+        <label class="block text-sm font-medium">Titre</label>
+        <input th:field="*{titre}" type="text" class="w-full border rounded p-2" required />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium">Description</label>
+        <textarea th:field="*{description}" class="w-full border rounded p-2" required></textarea>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium">Date limite</label>
+        <input th:field="*{datelim}" type="date" class="w-full border rounded p-2" required />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium">Département</label>
+        <select th:field="*{departement}" class="w-full border rounded p-2" required>
+          <option value="Ressources Humaines">Ressources Humaines</option>
+          <option value="Finance et Comptabilité">Finance et Comptabilité</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Ventes / Commercial">Ventes / Commercial</option>
+          <option value="Service Client">Service Client</option>
+          <option value="Informatique (IT / SI)">Informatique (IT / SI)</option>
+          <option value="Production">Production</option>
+          <option value="Juridique">Juridique</option>
+          <option value="Management">Management</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium">Type de contrat</label>
+        <select th:field="*{type}" class="w-full border rounded p-2" required>
+          <option value="CDI">CDI</option>
+          <option value="CDD">CDD</option>
+          <option value="Stage">Stage</option>
+          <option value="Alternance">Alternance</option>
+          <option value="Freelance">Freelance</option>
+        </select>
+      </div>
+
+      <div class="flex justify-between">
+        <a href="/offres" class="bg-gray-300 px-4 py-2 rounded">Annuler</a>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

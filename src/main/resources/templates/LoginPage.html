@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Styles pour la page */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 350px;
+      background-color: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .card-header h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      display: block;
+      color: #333;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .button {
+      width: 100%;
+      padding: 0.9rem;
+      background-color: #4ECDC4;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background-color: #3abfa8;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 1.2rem;
+      font-size: 0.875rem;
+      color: #555;
+    }
+
+    .footer a {
+      color: #4ECDC4;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+      <div class="card-header">
+        <h2>Connexion</h2>
+        <p>Saisissez vos identifiants pour accéder à votre compte</p>
+      </div>
+
+      <!-- Formulaire d'authentification -->
+      <form action="/login" method="POST">
+        <!-- CSRF token -->
+        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
+
+        <div class="form-group">
+          <label for="username">Nom d'utilisateur</label>
+          <input id="username" name="email" type="text" placeholder="Votre nom d'utilisateur" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <input id="password" name="motDePasse" type="password" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="button">Se connecter</button>
+      </form>
+
+      <!-- Footer -->
+      <div class="footer">
+        <p>Pas encore de compte ? <a href="#">Contactez votre service RH</a></p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

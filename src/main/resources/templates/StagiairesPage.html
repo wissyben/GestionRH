@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="@{index.css}" />
+  <title>Gestion des stagiaires</title>
+
+  <style>
+	
+	/* Variables et réinitialisation */
+	   :root {
+	     --primary: #3b82f6;
+	     --primary-dark: #2563eb;
+	     --primary-light: #60a5fa;
+	     --secondary: #2dd4bf;
+	     --danger: #ef4444;
+	     --success: #22c55e;
+	     --warning: #f59e0b;
+	     --gray-50: #f9fafb;
+	     --gray-100: #f3f4f6;
+	     --gray-200: #e5e7eb;
+	     --gray-300: #d1d5db;
+	     --gray-400: #9ca3af;
+	     --gray-500: #6b7280;
+	     --gray-600: #4b5563;
+	     --gray-700: #374151;
+	     --gray-800: #1f2937;
+	     --gray-900: #111827;
+	     --radius: 0.5rem;
+	     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	     --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+	     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+	   }
+	   /* Navbar */
+	   .navbar {
+	     background-color: white;
+	     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	     position: fixed;
+	     width: 100%;
+	     top: 0;
+	     left: 0;
+	     z-index: 50;
+	     height: 4rem;
+	   }
+	   .navbar-container {
+	     max-width: 1280px;
+	     margin: 0 auto;
+	     padding: 0 1rem;
+	   }
+	   @media (min-width: 640px) {
+	     .navbar-container {
+	       padding: 0 1.5rem;
+	     }
+	   }
+	   @media (min-width: 1024px) {
+	     .navbar-container {
+	       padding: 0 2rem;
+	     }
+	   }
+	   .navbar-content {
+	     display: flex;
+	     justify-content: space-between;
+	     height: 4rem;
+	     align-items: center;
+	   }
+	   .navbar-brand {
+	     display: flex;
+	     align-items: center;
+	   }
+	   .brand-logo {
+	     color: var(--primary);
+	     font-weight: 700;
+	     font-size: 1.5rem;
+	     text-decoration: none;
+	   }
+	   .navbar-menu {
+	     display: none;
+	   }
+	   .navbar-menu a {
+	     display: inline-flex;
+	     align-items: center;
+	     padding: 0 0.25rem;
+	     padding-top: 0.25rem;
+	     margin: 0 1rem;
+	     color: var(--gray-500);
+	     font-size: 0.875rem;
+	     font-weight: 500;
+	     text-decoration: none;
+	     transition: color 0.2s ease;
+	   }
+	   .navbar-menu a:hover {
+	     color: var(--gray-700);
+	   }
+	   .navbar-menu a.active {
+	     color: var(--primary);
+	     border-bottom: 2px solid var(--primary);
+	   }
+	   .navbar-auth {
+	     display: flex;
+	     align-items: center;
+	   }
+	   .navbar-presence {
+	     margin-right: 1rem;
+	     padding: 0.5rem 1rem;
+	     background-color: var(--gray-200);
+	     color: var(--gray-700);
+	     border: none;
+	     border-radius: 0.25rem;
+	     cursor: pointer;
+	     font-size: 0.875rem;
+	     font-weight: 500;
+	   }
+	   .navbar-user {
+	     position: relative;
+	     height: 2rem;
+	     width: 2rem;
+	     border-radius: 9999px;
+	     background-color: var(--gray-500);
+	     color: white;
+	     display: flex;
+	     align-items: center;
+	     justify-content: center;
+	     font-weight: 600;
+	     cursor: pointer;
+	   }
+	   .dropdown-content {
+	     position: absolute;
+	     right: 0;
+	     margin-top: 0.5rem;
+	     width: 14rem;
+	     background-color: white;
+	     border-radius: 0.375rem;
+	     box-shadow: var(--shadow-md);
+	     z-index: 50;
+	   }
+	   .dropdown-user {
+	     padding: 0.5rem;
+	   }
+	   .dropdown-user-name {
+	     font-weight: 500;
+	   }
+	   .dropdown-user-email {
+	     font-size: 0.875rem;
+	     color: var(--gray-500);
+	   }
+	   .dropdown-item {
+	     display: block;
+	     padding: 0.5rem 1rem;
+	     color: var(--gray-700);
+	     text-decoration: none;
+	   }
+	   .dropdown-item:hover {
+	     background-color: var(--gray-100);
+	   }
+	   .dropdown-divider {
+	     margin: 0.25rem 0;
+	     border-top: 1px solid var(--gray-200);
+	   }
+	   @media (min-width: 640px) {
+	     .navbar-menu {
+	       display: flex;
+	       margin-left: 1.5rem;
+	     }
+	   }
+	   /* Layout avec Sidebar */
+	   .app-container {
+	     display: flex;
+	     margin-top: 4rem; /* Modifié: padding-top remplacé par margin-top */
+	     min-height: calc(100vh - 4rem); /* Ajouté: pour s'assurer que le contenu remplit l'écran */
+	   }
+	   .sidebar {
+	     width: 16rem;
+	     background-color: var(--gray-800);
+	     color: white;
+	     display: none;
+	     flex-direction: column;
+	     height: calc(100vh - 4rem); /* Corrigé: hauteur fixe pour la sidebar */
+	     position: fixed; /* Ajouté: pour que la sidebar reste en place */
+	     left: 0; /* Ajouté: position à gauche */
+	     top: 4rem; /* Ajouté: sous la navbar */
+	   }
+	   .sidebar-content {
+	     overflow-y: auto;
+	     flex-grow: 1; /* Ajouté: pour que le contenu prenne toute la hauteur disponible */
+	   }
+	   .sidebar-brand {
+	     color: white;
+	     font-size: 1.25rem;
+	     font-weight: 700;
+	     padding: 1rem;
+	   }
+	   .sidebar-menu {
+	     padding: 0 0.5rem;
+	   }
+	   .sidebar-menu a {
+	     display: flex;
+	     align-items: center;
+	     padding: 0.5rem;
+	     margin: 0.25rem 0;
+	     color: var(--gray-300);
+	     font-size: 0.875rem;
+	     text-decoration: none;
+	     border-radius: 0.25rem;
+	     transition: all 0.2s ease;
+	   }
+	   .sidebar-menu a:hover {
+	     background-color: var(--gray-700);
+	     color: white;
+	   }
+	   .sidebar-menu a.active {
+	     background-color: var(--primary);
+	     color: white;
+	   }
+	   .sidebar-menu-icon {
+	     margin-right: 0.75rem;
+	     font-size: 1.25rem;
+	   }
+	   .sidebar-footer {
+	     background-color: var(--gray-700);
+	     padding: 1rem;
+	     display: flex;
+	     align-items: center;
+	   }
+	   .sidebar-user-info {
+	     margin-left: 0.75rem;
+	   }
+	   .sidebar-user-name {
+	     font-size: 0.875rem;
+	     font-weight: 500;
+	     color: white;
+	   }
+	   .sidebar-user-role {
+	     font-size: 0.75rem;
+	     color: var(--gray-300);
+	   }
+	   .main-content {
+	     flex: 1;
+	     padding: 1.5rem;
+	     margin-left: 0; /* Ajouté: aucune marge par défaut */
+	   }
+	   @media (min-width: 768px) {
+	     .sidebar {
+	       display: flex;
+	     }
+	     .main-content {
+	       margin-left: 16rem; /* Ajouté: marge à gauche pour laisser de la place à la sidebar */
+	     }
+	   }
+	
+    body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: #f4f4f5;
+  color: #333;
+}
+
+.layout {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.page-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.tab {
+  padding: 10px 20px;
+  border: none;
+  background: #e5e7eb;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.tab.active {
+  background: #2563eb;
+  color: white;
+}
+
+.card {
+  background: #fff;
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 40px;
+  border: 1px solid #e5e7eb;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-header .actions {
+  display: flex;
+  gap: 10px;
+}
+
+.card-header input {
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.add-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table th, .table td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.intern {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sub {
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.badge-active {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.badge-completed {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+}
+
+.badge-terminated {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.form-card {
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  background: #fafafa;
+  border-radius: 6px;
+}
+
+.form-card h3 {
+  margin-bottom: 20px;
+}
+
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-grid {
+  display: flex;
+  gap: 10px;
+}
+
+.form-card input,
+.form-card select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.submit-btn {
+  align-self: flex-end;
+  padding: 8px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+  </style>
+</head>
+<body>
+
+	<!-- Navbar -->
+		  <nav class="navbar">
+		    <div class="navbar-container">
+		      <div class="navbar-content">
+		        <div class="navbar-brand">
+		          <a href="/" class="brand-logo">RH Flow</a>
+		        </div>
+		        <div class="navbar-auth">
+		          <div class="navbar-user" onclick="toggleDropdown()">
+		            JD
+		            <div id="userDropdown" class="dropdown-content hidden">
+		              <div class="dropdown-user">
+		                <p class="dropdown-user-name">Jean Dupont</p>
+		                <p class="dropdown-user-email">jean.dupont@example.com</p>
+		              </div>
+		              <hr class="dropdown-divider">
+		              <a href="/dashboard" class="dropdown-item">Tableau de bord</a>
+		              <hr class="dropdown-divider">
+		              <a href="/Déconnexion" class="dropdown-item" onclick="logout()">Déconnexion</a>
+		            </div>
+		          </div>
+		        </div>
+		      </div>
+		    </div>
+		  </nav>
+
+		  <div class="app-container">
+		    <!-- Sidebar -->
+		    <aside class="sidebar">
+		      <div class="sidebar-content">
+		        <nav class="sidebar-menu">
+		          <a href="/profil" class="sidebar-link">
+		            <span class="sidebar-menu-icon">🏠</span>
+		            <span>Profil</span>
+		          </a>
+		          <a href="/dashboard" class="sidebar-link">
+		            <span class="sidebar-menu-icon">📊</span>
+		            <span>Dashboard RH</span>
+		          </a>
+		          <a href="/employes" class="sidebar-link active">
+		            <span class="sidebar-menu-icon">👥</span>
+		            <span>Employés</span>
+		          </a>
+		          <a href="/ajouofrre" class="sidebar-link">
+		            <span class="sidebar-menu-icon">💼</span>
+		            <span>Offres d'emploi</span>
+		          </a>
+		          <a href="/ajouFormation" class="sidebar-link">
+		            <span class="sidebar-menu-icon">📚</span>
+		            <span>Formation</span>
+		          </a>
+		          <a href="/stagiaire" class="sidebar-link">
+		            <span class="sidebar-menu-icon">🧑‍🎓</span>
+		            <span>Stagiaires</span>
+		          </a>
+		          <a href="/candidatures" class="sidebar-link">
+		            <span class="sidebar-menu-icon">📝</span>
+		            <span>Candidats</span>
+		          </a>
+		          <a href="/conges" class="sidebar-link">
+		            <span class="sidebar-menu-icon">🌴</span>
+		            <span>Demande de Congés</span>
+		          </a>
+		          <a href="/presences" class="sidebar-link">
+		            <span class="sidebar-menu-icon">⏱</span>
+		            <span>Présence</span>
+		          </a>
+		        </nav>
+		      </div>
+		      
+		    </aside>
+
+   <div class="layout">
+
+    <h1 class="page-title">Gestion des stagiaires</h1>
+
+     <!-- Barre de recherche -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+          <div class="flex flex-col md:flex-row md:items-center md:space-x-4 space-y-4 md:space-y-0">
+
+			<form class="flex items-center space-x-4" th:action="@{/stagiaire/search}" method="get">
+			  <div class="relative flex-1">
+			    <svg class="absolute left-3 top-3 h-4 w-4 text-gray-400" fill="none" stroke="currentColor">
+			      <use href="#search"></use>
+			    </svg>
+			    <input
+			      type="text"
+			      name="keyword"
+			      placeholder="Rechercher un stagiaire"
+			      class="pl-10 w-full h-10 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+			    />
+			  </div>
+
+			  <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700 transition">
+			    Rechercher
+			  </button>
+			</form>
+
+
+            <!-- Bouton Ajouter une offre -->
+          <button  class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm flex items-center hover:bg-blue-700"  onclick="toggleAddInternForm()" >
+            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor"><use href="#plus"></use></svg>
+            Ajouter une stagiaire
+          </button>
+
+          </div>
+        </div>
+
+
+   
+
+		<table class="table">
+		  <thead>
+		    <tr>
+		      <th>Nom & Prénom</th>
+		      <th>Département</th>
+		      <th>Période</th>
+		      <th>Durée</th>
+		      <th>Type</th>
+		    </tr>
+		  </thead>
+		  <tbody>
+		    <tr th:each="stagiaire : ${str}">
+		      <td>
+		        <div class="intern">
+		          <div class="avatar"
+		               th:text="${stagiaire.prenom_Stagiaire.substring(0,1)} + ${stagiaire.nom_Stagiaire.substring(0,1)}">
+		            EM
+		          </div>
+		          <div>
+		            <div th:text="${stagiaire.nom_Stagiaire} + ' ' + ${stagiaire.prenom_Stagiaire}">Nom Prénom</div>
+		            <div class="sub" th:text="${stagiaire.mail_Stagiaire}">email@example.com</div>
+		          </div>
+		        </div>
+		      </td>
+		      <td th:text="${stagiaire.departement}">Développement</td>
+		      <td>
+		        <div th:text="'Début: ' + ${#dates.format(stagiaire.date_debut, 'dd/MM/yyyy')}">Début</div>
+		        <div th:text="'Fin: ' + ${#dates.format(stagiaire.date_fin, 'dd/MM/yyyy')}">Fin</div>
+		      </td>
+		      <td th:text="${stagiaire.duree} + ' jours'">60 jours</td>
+		      <td th:text="${stagiaire.type}">Stage</td>
+		    </tr>
+		  </tbody>
+		</table>
+
+
+    </div>
+
+    <!-- Formulaire modal d’ajout -->
+<div id="addInternForm" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+  <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-lg">
+    <h3 class="text-lg font-semibold mb-4">Ajouter un stagiaire</h3>
+    <form class="space-y-4" method="post" action="/saveStagiaire" th:object="${newStagiaire}">
+	  <input th:field="*{nom_Stagiaire}" type="text" placeholder="Nom" required class="w-full p-2 border border-gray-300 rounded" />
+	  <input th:field="*{prenom_Stagiaire}" type="text" placeholder="Prenom" required class="w-full p-2 border border-gray-300 rounded" />
+      <input th:field="*{mail_Stagiaire}" type="email" placeholder="Email" required class="w-full p-2 border border-gray-300 rounded" />
+      <input th:field="*{telephone}" type="tel" placeholder="Téléphone" class="w-full p-2 border border-gray-300 rounded" />
+	  <input th:field="*{date_debut}" type="date" placeholder="date debut" class="w-full p-2 border border-gray-300 rounded" />
+	  <input th:field="*{date_fin}" type="date" placeholder="date fin" class="w-full p-2 border border-gray-300 rounded" />
+	  <input th:field="*{duree}" type="number" placeholder="date fin" class="w-full p-2 border border-gray-300 rounded" />
+      <select th:field="*{departement}" required class="w-full p-2 border border-gray-300 rounded">
+        <option value="">Sélectionnez le departement</option>
+        <option value="Ressources Humaines">Ressources Humaines</option>
+        <option value="Finance et Comptabilité">Finance et Comptabilité</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Ventes / Commercial">Ventes / Commercial</option>
+        <option value="Service Client">Service Client</option>
+        <option value="Informatique (IT / SI)">Informatique (IT / SI)</option>
+        <option value="Production">Production</option>
+        <option value="Juridique">Juridique</option>
+        <option value="Management">Management</option>
+      </select>
+	  <select th:field="*{type}" required class="w-full p-2 border border-gray-300 rounded">
+	          <option value="">Sélectionnez le type</option>
+	          <option value="Stage d'observation">Stage d'observation</option>
+	          <option value="Stage d’initiation">Stage d’initiation</option>
+	          <option value="Stage pratique">Stage pratique</option>
+	          <option value="Stage de perfectionnement">Stage de perfectionnement</option>
+	          <option value="Stage de fin d’études">Stage de fin d’études</option>
+	          <option value="Stage de pré-embauche">Stage de pré-embauche</option>
+	        </select>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="toggleAddInternForm()" class="px-4 py-2 text-gray-700 bg-gray-200 rounded hover:bg-gray-300">Annuler</button>
+        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Ajouter</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+ <script>
+  function toggleAddInternForm() {
+    const modal = document.getElementById('addInternForm');
+    modal.classList.toggle('hidden');
+  }
+  function toggleDropdown() {
+    const menu = document.getElementById("dropdownMenu");
+    menu.classList.toggle("hidden");
+  }
+
+  // (Optionnel) Fermer le menu si on clique ailleurs
+  document.addEventListener("click", function (event) {
+    const menu = document.getElementById("dropdownMenu");
+    const button = document.getElementById("userMenuButton");
+    if (!button.contains(event.target) && !menu.contains(event.target)) {
+      menu.classList.add("hidden");
+    }
+  });
+
+  function logout() {
+    // Implémente ici la logique de déconnexion
+    alert("Déconnexion réussie !");
+  }
+// Exemple de nom d'utilisateur
+const userName = "Jean Dupont";
+
+// Extraire la première lettre
+document.getElementById("userInitial").textContent = userName.charAt(0).toUpperCase();
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+

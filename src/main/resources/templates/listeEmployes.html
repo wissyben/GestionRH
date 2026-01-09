@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des employés | RH Flow</title>
+  <style>
+    /* Variables et réinitialisation */
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --primary-light: #60a5fa;
+      --secondary: #2dd4bf;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --radius: 0.5rem;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--gray-100);
+      color: var(--gray-800);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: white;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 50;
+    }
+
+    .navbar-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .navbar-container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .navbar-container {
+        padding: 0 2rem;
+      }
+    }
+
+    .navbar-content {
+      display: flex;
+      justify-content: space-between;
+      height: 4rem;
+      align-items: center;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-logo {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.5rem;
+      text-decoration: none;
+    }
+
+    .navbar-menu {
+      display: none;
+    }
+
+    .navbar-menu a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 0.25rem;
+      padding-top: 0.25rem;
+      margin: 0 1rem;
+      color: var(--gray-500);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .navbar-menu a:hover {
+      color: var(--gray-700);
+    }
+
+    .navbar-menu a.active {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .navbar-auth {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-presence {
+      margin-right: 1rem;
+      padding: 0.5rem 1rem;
+      background-color: var(--gray-200);
+      color: var(--gray-700);
+      border: none;
+      border-radius: 0.25rem;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .navbar-user {
+      position: relative;
+      height: 2rem;
+      width: 2rem;
+      border-radius: 9999px;
+      background-color: var(--gray-500);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dropdown-content {
+      position: absolute;
+      right: 0;
+      margin-top: 0.5rem;
+      width: 14rem;
+      background-color: white;
+      border-radius: 0.375rem;
+      box-shadow: var(--shadow-md);
+      z-index: 50;
+    }
+
+    .dropdown-user {
+      padding: 0.5rem;
+    }
+
+    .dropdown-user-name {
+      font-weight: 500;
+    }
+
+    .dropdown-user-email {
+      font-size: 0.875rem;
+      color: var(--gray-500);
+    }
+
+    .dropdown-item {
+      display: block;
+      padding: 0.5rem 1rem;
+      color: var(--gray-700);
+      text-decoration: none;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--gray-100);
+    }
+
+    .dropdown-divider {
+      margin: 0.25rem 0;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    @media (min-width: 640px) {
+      .navbar-menu {
+        display: flex;
+        margin-left: 1.5rem;
+      }
+    }
+
+    /* Layout avec Sidebar */
+    .app-container {
+      display: flex;
+      padding-top: 4rem;
+      height: 100vh;
+    }
+
+    .sidebar {
+      width: 16rem;
+      background-color: var(--gray-800);
+      color: white;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      height: calc(100vh - 4rem);
+    }
+
+    .sidebar-content {
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      color: white;
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 1rem;
+    }
+
+    .sidebar-menu {
+      padding: 0 0.5rem;
+    }
+
+    .sidebar-menu a {
+      display: flex;
+      align-items: center;
+      padding: 0.5rem;
+      margin: 0.25rem 0;
+      color: var(--gray-300);
+      font-size: 0.875rem;
+      text-decoration: none;
+      border-radius: 0.25rem;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-menu a:hover {
+      background-color: var(--gray-700);
+      color: white;
+    }
+
+    .sidebar-menu a.active {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .sidebar-menu-icon {
+      margin-right: 0.75rem;
+      font-size: 1.25rem;
+    }
+
+    .sidebar-footer {
+      background-color: var(--gray-700);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .sidebar-user-info {
+      margin-left: 0.75rem;
+    }
+
+    .sidebar-user-name {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: white;
+    }
+
+    .sidebar-user-role {
+      font-size: 0.75rem;
+      color: var(--gray-300);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 768px) {
+      .sidebar {
+        display: flex;
+      }
+
+    }
+
+    /* Employee Management Content */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+
+    .action-button {
+      padding: 0.5rem 1rem;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    .action-button:hover {
+      background-color: var(--primary-dark);
+    }
+
+    /* Table */
+    .table-container {
+      background-color: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .employee-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .employee-table th {
+      background-color: var(--gray-100);
+      color: var(--gray-700);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .employee-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--gray-200);
+      vertical-align: top;
+    }
+
+    .employee-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .employee-table tr:hover {
+      background-color: var(--gray-50);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .status-active {
+      background-color: #dcfce7;
+      color: #16a34a;
+    }
+
+    .status-leave {
+      background-color: #fef3c7;
+      color: #d97706;
+    }
+
+    .notification-item {
+      background-color: #fef3c7;
+      color: #d97706;
+      border-left: 4px solid #f59e0b;
+      padding: 0.5rem;
+      margin-bottom: 0.5rem;
+      border-radius: 0.25rem;
+      font-size: 0.75rem;
+    }
+
+    .notification-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .action-cell {
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .table-button {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      border-radius: 0.25rem;
+      border: none;
+      cursor: pointer;
+      margin-right: 0.25rem;
+    }
+
+    .btn-view {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-view:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-edit {
+      background-color: var(--warning);
+      color: white;
+    }
+
+    .btn-edit:hover {
+      background-color: #d97706;
+    }
+
+    .btn-delete {
+      background-color: var(--danger);
+      color: white;
+    }
+
+    .btn-delete:hover {
+      background-color: #b91c1c;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal {
+      background-color: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      width: 100%;
+      max-width: 32rem;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--gray-500);
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.375rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--gray-300);
+      border-radius: 0.375rem;
+      font-size: 0.875rem;
+      color: var(--gray-800);
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+    }
+
+    .form-control::placeholder {
+      color: var(--gray-400);
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      padding-right: 2rem;
+      border: 1px solid var(--gray-300);
+      border-radius: 0.375rem;
+      font-size: 0.875rem;
+      color: var(--gray-800);
+      transition: border-color 0.2s;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 0.5rem center;
+      background-repeat: no-repeat;
+      background-size: 1.5em 1.5em;
+    }
+
+    .form-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--gray-200);
+      color: var(--gray-700);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--gray-300);
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background-color: #b91c1c;
+    }
+
+    /* Details view */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .detail-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .detail-item {
+      margin-bottom: 1rem;
+    }
+
+    .detail-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 0.25rem;
+    }
+
+    .detail-value {
+      font-size: 0.875rem;
+      color: var(--gray-800);
+    }
+
+    /* Utils */
+    .hidden {
+      display: none;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-gray {
+      color: var(--gray-500);
+    }
+
+    .italic {
+      font-style: italic;
+    }
+
+    .overflow-auto {
+      overflow: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-content">
+        <div class="navbar-brand">
+          <a href="/" class="brand-logo">RH Flow</a>
+        </div>
+        <div class="navbar-auth">
+          <div class="navbar-user" onclick="toggleDropdown()">
+            JD
+            <div id="userDropdown" class="dropdown-content hidden">
+              <div class="dropdown-user">
+                <p class="dropdown-user-name">Jean Dupont</p>
+                <p class="dropdown-user-email">jean.dupont@example.com</p>
+              </div>
+              <hr class="dropdown-divider">
+              <a href="/dashboard" class="dropdown-item">Tableau de bord</a>
+              <hr class="dropdown-divider">
+              <a href="/Déconnexion" class="dropdown-item" onclick="logout()">Déconnexion</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-content">
+        <nav class="sidebar-menu">
+          <a href="/profil" class="sidebar-link">
+            <span class="sidebar-menu-icon">🏠</span>
+            <span>Profil</span>
+          </a>
+          <a href="/dashboard" class="sidebar-link">
+            <span class="sidebar-menu-icon">📊</span>
+            <span>Dashboard RH</span>
+          </a>
+          <a href="/employes" class="sidebar-link active">
+            <span class="sidebar-menu-icon">👥</span>
+            <span>Employés</span>
+          </a>
+          <a href="/ajouofrre" class="sidebar-link">
+            <span class="sidebar-menu-icon">💼</span>
+            <span>Offres d'emploi</span>
+          </a>
+          <a href="/ajouFormation" class="sidebar-link">
+            <span class="sidebar-menu-icon">📚</span>
+            <span>Formation</span>
+          </a>
+          <a href="/stagiaire" class="sidebar-link">
+            <span class="sidebar-menu-icon">🧑‍🎓</span>
+            <span>Stagiaires</span>
+          </a>
+          <a href="/candidatures" class="sidebar-link">
+            <span class="sidebar-menu-icon">📝</span>
+            <span>Candidats</span>
+          </a>
+          <a href="/conges" class="sidebar-link">
+            <span class="sidebar-menu-icon">🌴</span>
+            <span>Demande de Congés</span>
+          </a>
+          <a href="/presences" class="sidebar-link">
+            <span class="sidebar-menu-icon">⏱</span>
+            <span>Présence</span>
+          </a>
+        </nav>
+      </div>
+      
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header">
+        <h1 class="page-title">Gestion des employés</h1>
+        <button class="action-button" onclick="openAddModal()">
+          <span>+</span> Ajouter un employé
+        </button>
+      </div>
+
+	  <div class="table-container">
+	    <div class="overflow-auto">
+	      <table class="employee-table">
+	        <thead>
+	          <tr>
+	            <th>Nom</th>
+	            <th>Prénom</th>
+	            <th>Email</th>
+	            <th>Téléphone</th>
+	            <th>Poste</th>
+	            <th>Salaire</th>
+	            <th>Statut</th>
+	            <th>Département</th>
+	            <th>Modifier</th>
+				<th>Supprimer</th>
+	          </tr>
+	        </thead>
+	        <tbody>
+	          <tr th:each="employe : ${employes}">
+	            <td th:text="${employe.nom_Employe}">Nom</td>
+	            <td th:text="${employe.prenom_Employe}">Prénom</td>
+	            <td th:text="${employe.email_Employe}">Email</td>
+	            <td th:text="${employe.telphone}">Téléphone</td>
+	            <td th:text="${employe.post}">Poste</td>
+	            <td th:text="${employe.salaire} + '€'">Salaire</td>
+	            <td th:text="${employe.statut}">statut</td>
+	            <td th:text="${employe.departement}">Département</td>
+	            
+				<td class="action-cell">
+					<a th:href="@{/modifier/{id}(id=${employe.id_Employe})}"
+					   class="table-button btn-edit">
+					   Modifier
+					</a>
+				</td>
+				<td class="action-cell">
+				        <a th:href="@{/employes/supprimer/{id}(id=${employe.id_Employe})}"
+				           onclick="return confirm('Voulez-vous vraiment supprimer cet employé ?');"
+				           class="table-button btn-delete">
+				           Supprimer
+				        </a>
+				      </td>
+	          </tr>
+	        </tbody>
+	      </table>
+	    </div>
+	  </div>
+    </main>
+  </div>
+
+  <!-- Détails employé Modal -->
+  <div id="viewEmployeeModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Détails de l'employé</h2>
+        <button class="modal-close" onclick="closeViewModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-grid">
+          <div class="detail-item">
+            <div class="detail-label">Nom</div>
+            <div id="view-lastname" class="detail-value">Dupont</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Prénom</div>
+            <div id="view-firstname" class="detail-value">Jean</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Email</div>
+            <div id="view-email" class="detail-value">jean.dupont@email.com</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Téléphone</div>
+            <div id="view-phone" class="detail-value">0600000000</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Poste</div>
+            <div id="view-position" class="detail-value">Développeur</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Département</div>
+            <div id="view-department" class="detail-value">Informatique</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Date d'embauche</div>
+            <div id="view-hiredate" class="detail-value">10/03/2020</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Contrat</div>
+            <div id="view-contract" class="detail-value">CDI</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Salaire</div>
+            <div id="view-salary" class="detail-value">3500€</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Statut</div>
+            <div id="view-status" class="detail-value">Actif</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeViewModal()">Fermer</button>
+        <button class="btn btn-primary" onclick="editFromView()">Modifier</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ajout/Modification employé Modal -->
+  <div id="editEmployeeModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="editModalTitle" class="modal-title">Ajouter un employé</h2>
+        <button type="button" class="modal-close" onclick="closeEditModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Formulaire qui POST vers /employes/ajouter -->
+        <form id="employeeForm" th:action="@{/employes/ajouter}" method="post">
+          <input type="hidden" name="id" id="employee-id" value="">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="lastname">Nom*</label>
+              <input type="text" id="lastname" name="nom_Employe" class="form-control" required placeholder="Nom de famille">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="firstname">Prénom*</label>
+              <input type="text" id="firstname" name="prenom_Employe" class="form-control" required placeholder="Prénom">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email*</label>
+              <input type="email" id="email" name="email_Employe" class="form-control" required placeholder="email@exemple.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Téléphone*</label>
+              <input type="tel" id="phone" name="telphone" class="form-control" required placeholder="06XXXXXXXX">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="position">Poste*</label>
+              <input type="text" id="position" name="post" class="form-control" required placeholder="Intitulé du poste">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="department">Département*</label>
+              <select id="department" name="departement" class="form-select" required>
+                <option value="">Sélectionner un département</option>
+                <option value="Informatique">Informatique</option>
+                <option value="Ressources Humaines">Ressources Humaines</option>
+                <option value="Développement">Développement</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Finance">Finance</option>
+                <option value="Commercial">Commercial</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="hiredate">Date d'embauche*</label>
+              <input type="date" id="hiredate" name="dateEmbauche" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contract">Type de contrat*</label>
+              <select id="contract" name="typeContrat" class="form-select" required>
+                <option value="">Sélectionner un type de contrat</option>
+                <option value="CDI">CDI</option>
+                <option value="CDD">CDD</option>
+                <option value="Intérim">Intérim</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Stage">Stage</option>
+                <option value="Alternance">Alternance</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="salary">Salaire mensuel (€)*</label>
+              <input type="number" id="salary" name="salaire" class="form-control" required placeholder="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="status">Statut*</label>
+              <select id="status" name="statut" class="form-select" required>
+                <option value="">Sélectionner un statut</option>
+                <option value="Actif">Actif</option>
+                <option value="En congé">En congé</option>
+                <option value="En arrêt">En arrêt</option>
+                <option value="En formation">En formation</option>
+                <option value="Inactif">Inactif</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Annuler</button>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal pour la présence -->
+  <div id="attendanceModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Pointer ma présence</h2>
+        <button class="modal-close" onclick="closeAttendanceModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Veuillez confirmer votre présence pour aujourd'hui.</p>
+        <div class="text-center">
+          <p id="current-date" class="text-gray"></p>
+          <p id="current-time" class="text-gray"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeAttendanceModal()">Annuler</button>
+        <button class="btn btn-primary" onclick="markAttendance()">Je suis présent</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Données employés (simulées)
+    const employees = [
+      {
+        id: 1,
+        lastname: "Dupont",
+        firstname: "Jean",
+        email: "jean.dupont@email.com",
+        phone: "0600000000",
+        birthdate: "1985-01-15",
+        address: "12 rue de la Paix, 75001 Paris",
+        position: "Développeur",
+        department: "Informatique",
+        hiredate: "2020-03-10",
+        contract: "CDI",
+        salary: 3500,
+        status: "Actif",
+        notes: "Employé performant et fiable. A reçu une promotion en 2022 pour ses performances exceptionnelles."
+      },
+      {
+        id: 2,
+        lastname: "Lemoine",
+        firstname: "Sarah",
+        email: "sarah.lemoine@email.com",
+        phone: "0611223344",
+        birthdate: "1990-05-20",
+        address: "45 avenue Victor Hugo, 75016 Paris",
+        position: "RH",
+        department: "Ressources Humaines",
+        hiredate: "2019-06-15",
+        contract: "CDI",
+        salary: 3000,
+        status: "En congé",
+        notes: "Responsable du recrutement. En congé maternité jusqu'au 15/06/2025."
+      },
+      {
+        id: 3,
+        lastname: "Martin",
+        firstname: "Paul",
+        email: "paul.martin@email.com",
+        phone: "0622334455",
+        birthdate: "1982-11-30",
+        address: "7 rue du Commerce, 75015 Paris",
+        position: "Chef de projet",
+        department: "Développement",
+        hiredate: "2018-09-01",
+        contract: "CDI",
+        salary: 4200,
+        status: "Actif",
+        notes: "Chef de projet senior avec excellentes capacités d'organisation et de leadership."
+      }
+    ];
+
+    // Variables globales
+    let currentEmployeeId = null;
+    let isAddMode = true;
+
+    // Formatage de la date
+    function formatDate(isoDate) {
+      if (!isoDate) return '';
+      const date = new Date(isoDate);
+      return date.toLocaleDateString('fr-FR');
+    }
+
+    // Inversion du format de date (pour les input date)
+    function formatDateForInput(isoDate) {
+      if (!isoDate) return '';
+      return isoDate.split('T')[0];
+    }
+
+    // Fonctions pour les dropdowns
+    function toggleDropdown() {
+      document.getElementById('userDropdown').classList.toggle('hidden');
+    }
+
+    // Fermer dropdown quand on clique ailleurs
+    window.addEventListener('click', function(event) {
+      const dropdown = document.getElementById('userDropdown');
+      const userButton = document.querySelector('.navbar-user');
+      
+      if (!dropdown.classList.contains('hidden') && 
+          !userButton.contains(event.target) && 
+          !dropdown.contains(event.target)) {
+        dropdown.classList.add('hidden');
+      }
+    });
+
+    // Fonctions pour les modales
+    function openAddModal() {
+      isAddMode = true;
+      document.getElementById('editModalTitle').textContent = 'Ajouter un employé';
+      document.getElementById('employee-id').value = '';
+      document.getElementById('employeeForm').reset();
+      document.getElementById('editEmployeeModal').classList.remove('hidden');
+    }
+
+    function viewEmployee(id) {
+      currentEmployeeId = id;
+      const employee = employees.find(emp => emp.id === id);
+      
+      if (employee) {
+        document.getElementById('view-lastname').textContent = employee.lastname;
+        document.getElementById('view-firstname').textContent = employee.firstname;
+        document.getElementById('view-email').textContent = employee.email;
+        document.getElementById('view-phone').textContent = employee.phone;
+        document.getElementById('view-position').textContent = employee.position;
+        document.getElementById('view-department').textContent = employee.department;
+        document.getElementById('view-hiredate').textContent = formatDate(employee.hiredate);
+        document.getElementById('view-contract').textContent = employee.contract;
+        document.getElementById('view-salary').textContent = `${employee.salary}€`;
+        document.getElementById('view-status').textContent = employee.status;
+        
+        document.getElementById('viewEmployeeModal').classList.remove('hidden');
+      }
+    }
+
+    function editFromView() {
+      closeViewModal();
+      editEmployee(currentEmployeeId);
+    }
+
+    function editEmployee(id) {
+      isAddMode = false;
+      currentEmployeeId = id;
+      const employee = employees.find(emp => emp.id === id);
+      
+      if (employee) {
+        document.getElementById('editModalTitle').textContent = 'Modifier un employé';
+        document.getElementById('employee-id').value = employee.id;
+        document.getElementById('lastname').value = employee.lastname;
+        document.getElementById('firstname').value = employee.firstname;
+        document.getElementById('email').value = employee.email;
+        document.getElementById('phone').value = employee.phone;
+        document.getElementById('position').value = employee.position;
+        document.getElementById('department').value = employee.department;
+        document.getElementById('hiredate').value = formatDateForInput(employee.hiredate);
+        document.getElementById('contract').value = employee.contract;
+        document.getElementById('salary').value = employee.salary;
+        document.getElementById('status').value = employee.status;
+        
+        document.getElementById('editEmployeeModal').classList.remove('hidden');
+      }
+    }
+
+    function confirmDelete(id) {
+      currentEmployeeId = id;
+      document.getElementById('deleteConfirmModal').classList.remove('hidden');
+    }
+
+    function saveEmployee() {
+      const form = document.getElementById('employeeForm');
+      
+      // Vérifier la validité du formulaire
+      if (!form.checkValidity()) {
+        alert('Veuillez remplir tous les champs obligatoires correctement.');
+        return;
+      }
+      
+      // Récupérer les données du formulaire
+      const employeeData = {
+        id: isAddMode ? employees.length + 1 : parseInt(document.getElementById('employee-id').value),
+        lastname: document.getElementById('lastname').value.trim(),
+        firstname: document.getElementById('firstname').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        position: document.getElementById('position').value.trim(),
+        department: document.getElementById('department').value,
+        hiredate: document.getElementById('hiredate').value,
+        contract: document.getElementById('contract').value,
+        salary: parseInt(document.getElementById('salary').value),
+        status: document.getElementById('status').value,
+      };
+      
+      // En cas d'ajout, ajouter l'employé au tableau
+      if (isAddMode) {
+        employees.push(employeeData);
+        alert('Employé ajouté avec succès !');
+      } 
+      // En cas de modification, mettre à jour l'employé existant
+      else {
+        const index = employees.findIndex(emp => emp.id === employeeData.id);
+        if (index !== -1) {
+          employees[index] = employeeData;
+          alert('Employé modifié avec succès !');
+        }
+      }
+      
+      // Fermer la modale et rafraîchir l'affichage
+      closeEditModal();
+      refreshEmployeeTable();
+    }
+
+    function deleteEmployee() {
+      // Trouver l'index de l'employé à supprimer
+      const index = employees.findIndex(emp => emp.id === currentEmployeeId);
+      
+      if (index !== -1) {
+        // Supprimer l'employé du tableau
+        employees.splice(index, 1);
+        alert('Employé supprimé avec succès !');
+        
+        // Fermer la modale et rafraîchir l'affichage
+        closeDeleteModal();
+        refreshEmployeeTable();
+      }
+    }
+
+    function refreshEmployeeTable() {
+      // Dans un cas réel, cette fonction récupérerait les données depuis le serveur
+      // Ici, nous simulons simplement un rechargement de la page
+      console.log('Tableau des employés mis à jour avec ces données:', employees);
+      alert('Dans une application réelle, le tableau serait actualisé automatiquement.');
+    }
+
+    // Fonctions pour fermer les modales
+    function closeViewModal() {
+      document.getElementById('viewEmployeeModal').classList.add('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editEmployeeModal').classList.add('hidden');
+    }
+
+    function closeDeleteModal() {
+      document.getElementById('deleteConfirmModal').classList.add('hidden');
+    }
+
+    function toggleAttendanceModal() {
+      const modal = document.getElementById('attendanceModal');
+      
+      if (modal.classList.contains('hidden')) {
+        // Mettre à jour la date et l'heure
+        const now = new Date();
+        document.getElementById('current-date').textContent = now.toLocaleDateString('fr-FR');
+        document.getElementById('current-time').textContent = now.toLocaleTimeString('fr-FR');
+      }
+      
+      modal.classList.toggle('hidden');
+    }
+
+    function closeAttendanceModal() {
+      document.getElementById('attendanceModal').classList.add('hidden');
+    }
+
+    function markAttendance() {
+      alert('Présence enregistrée avec succès !');
+      closeAttendanceModal();
+    }
+
+    function logout() {
+      alert('Déconnexion en cours...');
+      // Dans une application réelle, rediriger vers la page de déconnexion
+    }
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', function() {
+      // Pour fermer les modales en cliquant à l'extérieur
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', event => {
+          if (event.target === backdrop) {
+            backdrop.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
